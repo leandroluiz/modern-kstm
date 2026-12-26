@@ -8,32 +8,143 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  source-release:
-    name: Build source archive and release
+  binary-and-rpm:
+    name: Build binary tarball and RPM
     runs-on: ubuntu-latest
     container:
       image: fedora:44
     steps:
+      - name: Install git in container
+        run: dnf install -y --setopt=install_weak_deps=False git
+
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Install tools
-        run: dnf install -y --setopt=install_weak_deps=False git tar gzip rpm-build
-
-      - name: Create release tarball
+      - name: Install build and packaging dependencies
         run: |
-          set -eux
+          dnf install -y --setopt=install_weak_deps=False \
+            cmake ninja-build gcc-c++ gettext \
+            qt6-qtbase-devel \
+            kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
+            kf6-ki18n-devel kf6-knotifications-devel \
+            kf6-kstatusnotifieritem-devel kf6-kwidgetsaddons-devel \
+            openssh-clients desktop-file-utils appstream rpm-build tar gzip
+
+      - name: Build binary tarball
+        run: |
+          set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
+          ARCH="$(uname -m)"
+          cmake -S . -B build/release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DKSTM_BUILD_TESTS=OFF \
+            -DKSTM_BUILD_INTEGRATION_TESTS=OFF
+          cmake --build build/release -j"$(nproc)"
+          STAGE="dist/kstm-modern-${VERSION}-linux-${ARCH}"
+          mkdir -p "$STAGE"
+          DESTDIR="$PWD/$STAGE" cmake --install build/release --prefix /usr
+          install -Dm644 LICENSE "$STAGE/usr/share/licenses/kstm-modern/LICENSE"
+          tar -C dist -czf "dist/kstm-modern-${VERSION}-linux-${ARCH}.tar.gz" \
+            "kstm-modern-${VERSION}-linux-${ARCH}"
+          rm -rf "$STAGE"
+
+      - name: Build RPM
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          TOPDIR="$PWD/rpmbuild"
+          mkdir -p "$TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
           git archive --format=tar.gz \
             --prefix="kstm-modern-${VERSION}/" \
-            -o "kstm-modern-${VERSION}.tar.gz" \
-            HEAD
+            -o "$TOPDIR/SOURCES/kstm-modern-${VERSION}.tar.gz" HEAD
+          rpmbuild -ba packaging/kstm-modern.spec \
+            --define "_topdir $TOPDIR" \
+            --define 'dist %{nil}' >/tmp/rpmbuild.log
+          find "$TOPDIR/RPMS" -type f -name 'kstm-modern-*.rpm' \
+            ! -name '*-debuginfo-*' ! -name '*-debugsource-*' \
+            -exec cp {} dist/ \;
+
+      - name: Upload binary and RPM artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: linux-packages
+          path: |
+            dist/*.tar.gz
+            dist/*.rpm
+          if-no-files-found: error
+
+  flatpak:
+    name: Build Flatpak bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Flatpak tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub \
+            https://flathub.org/repo/flathub.flatpakrepo
+
+      - name: Build Flatpak bundle
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG_NAME#v}"
+          flatpak install --user -y --noninteractive flathub \
+            org.kde.Sdk//6.12 org.kde.Platform//6.12
+          sed -i -E "s/^(\s*tag:).*/\1 ${TAG_NAME}/" \
+            packaging/flatpak/io.github.kstm.Kstm.yaml
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --repo=flatpak-repo --default-branch=stable \
+            build-flatpak packaging/flatpak/io.github.kstm.Kstm.yaml
+          mkdir -p dist
+          flatpak build-bundle --arch=x86_64 flatpak-repo \
+            "dist/io.github.kstm.Kstm-${VERSION}-x86_64.flatpak" \
+            io.github.kstm.Kstm stable
+
+      - name: Upload Flatpak artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: flatpak-bundle
+          path: dist/*.flatpak
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: [binary-and-rpm, flatpak]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download binary and RPM artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: linux-packages
+          path: dist
+
+      - name: Download Flatpak artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flatpak-bundle
+          path: dist
+
+      - name: List release assets
+        run: ls -lh dist
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: kstm-modern-*.tar.gz
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "KSTM Modern ${VERSION}" \
+            --generate-notes

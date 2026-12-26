@@ -8,7 +8,9 @@ Summary:        KDE SSH tunnel manager powered by OpenSSH
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/kstm-modern/kstm-modern
-Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+# Source archive generated locally from the git tag with `git archive`.
+# Release assets publish only binaries, the RPM and the Flatpak bundle.
+Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.24
 BuildRequires:  ninja-build
@@ -32,7 +34,8 @@ Recommends:     ksshaskpass
 
 %description
 KSTM Modern is a KDE application for creating, organizing and supervising SSH
-port-forwarding tunnels using the system OpenSSH client.
+port-forwarding tunnels using the system OpenSSH client. It targets KDE Plasma
+6.7.5 or newer and is not tied to a specific Linux distribution.
 
 It supports local (-L), remote (-R) and dynamic SOCKS5 (-D) forwarding,
 multiple profiles, automatic reconnection with backoff, system tray

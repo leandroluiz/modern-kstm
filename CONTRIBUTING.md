@@ -32,9 +32,24 @@ find src tests -type f \( -name '*.cpp' -o -name '*.h' \) \
 reuse lint
 ```
 
+Para reproduzir as verificações de segurança da pipeline:
+
+```bash
+run-clang-tidy -p build/debug -quiet -header-filter="^${PWD}/src/" "${PWD}/src"
+cppcheck --enable=warning,performance,portability --std=c++20 \
+  --inline-suppr --suppress=missingIncludeSystem --suppress=unknownMacro \
+  --error-exitcode=1 -I src src
+flawfinder --minlevel=4 --error-level=4 --quiet src
+trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
+  --ignore-unfixed --exit-code 1 .
+bash scripts/security/scan-runtime-deps.sh /tmp/kstm-runtime-rootfs grype-deps.sarif
+```
+
 ## Diretrizes
 
-- C++20, Qt 6 Widgets e KDE Frameworks 6; evite dependências desnecessárias.
+- C++20, Qt 6 Widgets e KDE Frameworks 6; o alvo é KDE Plasma 6.7.5 ou
+  superior, sem foco em distribuição específica. Evite dependências
+  desnecessárias.
 - Nunca execute `ssh` via shell; use argumentos em lista.
 - Não armazene senhas, chaves privadas ou tokens.
 - Mantenha o bind padrão `127.0.0.1` e nunca adicione `-g` implicitamente.

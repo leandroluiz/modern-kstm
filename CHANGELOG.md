@@ -12,7 +12,8 @@ e o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- Primeira versão estável do KSTM Modern.
+- Primeira versão estável do KSTM Modern, com suporte declarado a KDE Plasma
+  6.7.5 ou superior, sem foco em uma distribuição específica.
 - Modelo de perfis e túneis com validação e suporte a `-L`, `-R` e `-D`.
 - Armazenamento JSON versionado (`schema v1`) com escrita atômica e permissão
   `0600`.
@@ -30,7 +31,11 @@ e o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Tradução para português do Brasil.
 - Testes unitários com QTest e testes de integração com um `sshd` local
   cobrindo túneis locais, remotos e SOCKS5.
-- Empacotamento RPM para Fedora 44+ e manifesto Flatpak.
+- Empacotamento RPM (spec para sistemas baseados em RPM) e bundle Flatpak.
 - Metadados desktop, AppStream e ícone SVG.
-- CI no GitHub Actions usando container Fedora 44.
+- CI no GitHub Actions usando container Fedora 44 apenas como ambiente de build.
+- Pipeline de segurança com CodeQL, `clang-tidy`, `cppcheck`, `flawfinder`,
+  Trivy (segredos e misconfigurações no repositório), Grype (vulnerabilidades
+  em dependências de runtime), Dependency Review e Dependabot.
+- Release com apenas binário empacotado (`.tar.gz`), RPM e Flatpak.
 - Documentação de arquitetura, segurança, contribuição e formatação REUSE.

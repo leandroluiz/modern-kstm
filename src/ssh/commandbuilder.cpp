@@ -31,14 +31,14 @@ namespace {
 
 QString expandTilde(const QString& path)
 {
-    const QString trimmed = path.trimmed();
-    if (trimmed == QStringLiteral("~")) {
+    QString expanded = path.trimmed();
+    if (expanded == QStringLiteral("~")) {
         return QDir::homePath();
     }
-    if (trimmed.startsWith(QStringLiteral("~/"))) {
-        return QDir::home().filePath(trimmed.mid(2));
+    if (expanded.startsWith(QStringLiteral("~/"))) {
+        return QDir::home().filePath(expanded.mid(2));
     }
-    return trimmed;
+    return expanded;
 }
 
 } // namespace

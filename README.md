@@ -6,8 +6,9 @@
 ![CI](https://github.com/kstm-modern/kstm-modern/actions/workflows/ci.yml/badge.svg)
 
 Gerenciador de túneis SSH para KDE, escrito em C++20 com Qt 6 Widgets e KDE
-Frameworks 6. É uma reescrita moderna inspirada no KSTM original e no gSTM,
-usando o cliente `ssh` do sistema (OpenSSH) para toda a conexão.
+Frameworks 6. Tem como alvo o **KDE Plasma 6.7.5 ou superior** e não é específico
+de uma distribuição Linux. É uma reescrita moderna inspirada no KSTM original e
+no gSTM, usando o cliente `ssh` do sistema (OpenSSH) para toda a conexão.
 
 ## Recursos
 
@@ -54,12 +55,32 @@ usando o cliente `ssh` do sistema (OpenSSH) para toda a conexão.
   usa `BatchMode=yes`, evitando prompts interativos travados.
 - O arquivo de perfis não contém senhas nem chaves privadas; caminhos de
   chaves são apenas referências para o OpenSSH.
+- A pipeline de segurança (`.github/workflows/security.yml`) executa:
+  - **CodeQL** com as consultas `security-extended`;
+  - **clang-tidy**, **cppcheck** e **flawfinder** para análise estática;
+  - **Trivy** para segredos, misconfigurações e vulnerabilidades no
+    repositório, e **Grype** para vulnerabilidades conhecidas nas dependências
+    de runtime (pacotes RPM);
+  - **Dependency Review** em pull requests e **Dependabot** para manter as
+    GitHub Actions atualizadas.
+  Os resultados SARIF são enviados ao GitHub code scanning.
 - Veja [`SECURITY.md`](SECURITY.md) para o modelo de ameaças e como relatar
   vulnerabilidades.
 
-## Compilação no Fedora 44+
+## Requisitos e compilação
 
-Dependências de build:
+Requer **KDE Plasma 6.7.5 ou superior**, com Qt 6 Widgets, KDE Frameworks 6
+(`KConfigCore`, `KCoreAddons`, `KDBusAddons`, `KI18n`, `KNotifications`,
+`KStatusNotifierItem`, `KWidgetsAddons`), OpenSSH client e D-Bus. Qualquer
+distribuição Linux que forneça essas bibliotecas pode compilar e executar o
+aplicativo.
+
+Dependências de build: CMake 3.24+, Ninja, compilador C++20, Gettext, Qt 6
+Base, os módulos KDE Frameworks 6 listados acima e OpenSSH client. Para os
+testes de integração são necessários também `sshd` e `ssh-keygen`.
+
+Exemplo de instalação em sistemas baseados em Fedora (é o ambiente usado no
+container de CI; use os pacotes equivalentes da sua distribuição):
 
 ```bash
 sudo dnf install cmake ninja-build gcc-c++ gettext \
@@ -168,10 +189,12 @@ esquema e do comando SSH gerado está em
 
 ## Empacotamento
 
-- **Fedora (RPM):** `packaging/kstm-modern.spec`. Gere o tarball com
-  `git archive` e use `rpmbuild -ba packaging/kstm-modern.spec`.
+- **RPM:** `packaging/kstm-modern.spec`, spec de referência para sistemas
+  baseados em RPM (como Fedora). Gere o tarball de fontes localmente com
+  `git archive` e use `rpmbuild -ba packaging/kstm-modern.spec`; os assets de
+  release publicam apenas os binários empacotados.
 - **Flatpak:** `packaging/flatpak/io.github.kstm.Kstm.yaml`, para uso com
-  `flatpak-builder` e o runtime `org.kde.Platform//6.10`.
+  `flatpak-builder` e o runtime `org.kde.Platform//6.12`.
 - **App ID configurável:** o padrão é `io.github.kstm.Kstm`; pode ser
   alterado em tempo de configuração com `-DKSTM_APP_ID=seu.id.App`. Os nomes do
   desktop file, metainfo, ícone instalado, autostart e serviço D-Bus seguem
@@ -189,8 +212,12 @@ esquema e do comando SSH gerado está em
   `-L`, `-R` e `-D` (incluindo handshake SOCKS5), além do encerramento do
   processo ao desconectar. Requer `sshd` e `ssh-keygen`; é habilitado com
   `-DKSTM_BUILD_INTEGRATION_TESTS=ON` (ativo no preset `debug`).
-- CI no GitHub Actions em container `fedora:44`: build, testes unitários e de
-  integração, validação de desktop/AppStream, `clang-format` e `reuse lint`.
+- CI no GitHub Actions em container `fedora:44` (usado apenas como ambiente de
+  build reproduzível, sem restringir a distribuição): build, testes unitários e
+  de integração, validação de desktop/AppStream, `clang-format`, `reuse lint` e
+  verificações de segurança.
+- Release publica somente o binário empacotado (`.tar.gz`), o RPM e o bundle
+  Flatpak.
 
 ## Estrutura do projeto
 
@@ -206,6 +233,7 @@ icons/        ícone SVG
 po/           traduções (pt_BR)
 tests/        testes unitários e de integração com sshd
 packaging/    spec RPM e manifesto Flatpak
+scripts/      scripts auxiliares de build e varredura de segurança
 docs/         arquitetura e detalhes técnicos
 ```
 
