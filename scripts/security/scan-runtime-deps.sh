@@ -30,7 +30,7 @@ dnf install -y \
     kf6-ki18n \
     kf6-knotifications \
     kf6-kstatusnotifieritem \
-    kf6-kwidgetaddons \
+    kf6-kwidgetsaddons \
     hicolor-icon-theme \
     openssh-clients >/dev/null
 
