@@ -47,6 +47,10 @@ void applyCommandLine(QCommandLineParser& parser, ui::MainWindow& window)
 
 int main(int argc, char** argv)
 {
+    // Keep the interface English even when Qt or KDE has translations for the
+    // system locale installed.
+    qputenv("LC_ALL", QByteArrayLiteral("C.UTF-8"));
+    qputenv("LANGUAGE", QByteArrayLiteral("en"));
     QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     QApplication app(argc, argv);
     KLocalizedString::setLanguages(QStringList{QStringLiteral("en")});
