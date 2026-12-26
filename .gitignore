@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+build/
+build-*/
+.cache/
+compile_commands.json
+*.user
+*.autosave
+*.swp
+*~
+.kdev4/
+.idea/
+.vscode/
