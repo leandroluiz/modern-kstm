@@ -37,9 +37,9 @@
   <provides>
     <binary>kstm</binary>
   </provides>
-  <url type="homepage">https://github.com/kstm-modern/kstm-modern</url>
-  <url type="bugtracker">https://github.com/kstm-modern/kstm-modern/issues</url>
-  <url type="vcs-browser">https://github.com/kstm-modern/kstm-modern</url>
+  <url type="homepage">https://github.com/leandroluiz/modern-kstm</url>
+  <url type="bugtracker">https://github.com/leandroluiz/modern-kstm/issues</url>
+  <url type="vcs-browser">https://github.com/leandroluiz/modern-kstm</url>
   <translation type="gettext">kstm</translation>
   <content_rating type="oars-1.1"/>
   <developer id="io.github.kstm">

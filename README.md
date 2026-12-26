@@ -3,7 +3,7 @@
 
 # KSTM Modern
 
-![CI](https://github.com/kstm-modern/kstm-modern/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/leandroluiz/modern-kstm/actions/workflows/ci.yml/badge.svg)
 
 Gerenciador de túneis SSH para KDE, escrito em C++20 com Qt 6 Widgets e KDE
 Frameworks 6. Tem como alvo o **KDE Plasma 6.7.5 ou superior** e não é específico

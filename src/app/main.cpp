@@ -51,7 +51,7 @@ int main(int argc, char** argv)
     KAboutData about(QStringLiteral("kstm"), i18n("KSTM Modern"), QStringLiteral(KSTM_VERSION),
                      i18n("KDE SSH tunnel manager"), KAboutLicense::GPL_V3,
                      i18n("Copyright 2026 KSTM Modern contributors"), QString(),
-                     QStringLiteral("https://github.com/kstm-modern/kstm-modern"));
+                     QStringLiteral("https://github.com/leandroluiz/modern-kstm"));
     about.setOrganizationDomain(QByteArrayLiteral("io.github.kstm"));
     about.setDesktopFileName(QStringLiteral(KSTM_APP_ID));
     about.addAuthor(i18n("KSTM Modern contributors"), i18n("Developers"));

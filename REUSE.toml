@@ -5,7 +5,7 @@ version = 1
 
 SPDX-PackageName = "kstm-modern"
 SPDX-PackageSupplier = "KSTM Modern contributors"
-SPDX-PackageDownloadLocation = "https://github.com/kstm-modern/kstm-modern"
+SPDX-PackageDownloadLocation = "https://github.com/leandroluiz/modern-kstm"
 
 [[annotations]]
 path = [

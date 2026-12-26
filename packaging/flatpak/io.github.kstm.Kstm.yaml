@@ -27,5 +27,5 @@ modules:
       - -DKSTM_APP_ID=io.github.kstm.Kstm
     sources:
       - type: git
-        url: https://github.com/kstm-modern/kstm-modern.git
+        url: https://github.com/leandroluiz/modern-kstm.git
         tag: v1.0.0

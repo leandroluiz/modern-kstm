@@ -7,7 +7,7 @@ Release:        1%{?dist}
 Summary:        KDE SSH tunnel manager powered by OpenSSH
 
 License:        GPL-3.0-or-later
-URL:            https://github.com/kstm-modern/kstm-modern
+URL:            https://github.com/leandroluiz/modern-kstm
 # Source archive generated locally from the git tag with `git archive`.
 # Release assets publish only binaries, the RPM and the Flatpak bundle.
 Source0:        %{name}-%{version}.tar.gz
