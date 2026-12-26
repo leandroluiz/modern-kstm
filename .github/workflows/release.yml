@@ -16,6 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: fedora:44
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Install git in container
         run: dnf install -y --setopt=install_weak_deps=False git
@@ -57,7 +60,7 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           TOPDIR="$PWD/rpmbuild"
           mkdir -p "$TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
-          git archive --format=tar.gz \
+          git -c safe.directory="$PWD" archive --format=tar.gz \
             --prefix="kstm-modern-${VERSION}/" \
             -o "$TOPDIR/SOURCES/kstm-modern-${VERSION}.tar.gz" HEAD
           rpmbuild -ba packaging/kstm-modern.spec \
