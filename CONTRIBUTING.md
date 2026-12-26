@@ -50,6 +50,10 @@ bash scripts/security/scan-runtime-deps.sh /tmp/kstm-runtime-rootfs grype-deps.s
 - C++20, Qt 6 Widgets and KDE Frameworks 6; the target is KDE Plasma 6.7.5 or
   newer, without focusing on a specific distribution. Avoid unnecessary
   dependencies.
+- Preserve runtime compatibility with KConfig 6.31 even when building against
+  newer KDE Frameworks headers. In particular, do not use KConfig 6.33-only
+  APIs such as `syncNow()`; use the compatibility helper in
+  `src/ui/mainwindow.cpp`.
 - Never run `ssh` through a shell; use argument lists.
 - Do not store passwords, private keys or tokens.
 - Keep the default bind address `127.0.0.1` and never add `-g` implicitly.

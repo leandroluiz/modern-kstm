@@ -71,10 +71,12 @@ using the system `ssh` client (OpenSSH) for every connection.
 ## Requirements and build
 
 Requires **KDE Plasma 6.7.5 or newer**, with Qt 6 Widgets, KDE Frameworks 6
-(`KConfigCore`, `KCoreAddons`, `KDBusAddons`, `KI18n`, `KNotifications`,
-`KStatusNotifierItem`, `KWidgetsAddons`), the OpenSSH client and D-Bus. Any
-Linux distribution providing these libraries can build and run the
-application.
+(`KConfigCore` 6.31 or newer, `KCoreAddons`, `KDBusAddons`, `KI18n`,
+`KNotifications`, `KStatusNotifierItem`, `KWidgetsAddons`), the OpenSSH client
+and D-Bus. Release binaries are built against newer KDE Frameworks headers but
+avoid APIs introduced after KConfig 6.31 so they remain compatible with KDE
+Plasma 6.7.5 systems. Any Linux distribution providing these libraries can
+build and run the application.
 
 Build dependencies: CMake 3.24+, Ninja, a C++20 compiler, Gettext, Qt 6 Base,
 the KDE Frameworks 6 modules listed above and the OpenSSH client. Integration

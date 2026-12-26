@@ -20,8 +20,8 @@
       configurations.
     </p>
     <p>
-      Requires KDE Plasma 6.7.5 or newer and runs on any Linux distribution
-      that provides Qt 6 and KDE Frameworks 6.
+      Requires KDE Plasma 6.7.5 or newer (KConfig 6.31 or newer) and runs on
+      any Linux distribution that provides Qt 6 and KDE Frameworks 6.
     </p>
     <p xml:lang="pt_BR">
       Modern KSTM é um aplicativo KDE para criar, organizar e supervisionar
@@ -29,8 +29,9 @@
       sistema. Ele oferece suporte a encaminhamento local (-L), remoto (-R) e
       dinâmico SOCKS5 (-D), múltiplos perfis, reconexão automática, bandeja do
       sistema, notificações e importação de configurações legadas do KSTM e do
-      gSTM. Requer KDE Plasma 6.7.5 ou superior e funciona em qualquer
-      distribuição Linux que forneça Qt 6 e KDE Frameworks 6.
+      gSTM. Requer KDE Plasma 6.7.5 ou superior (KConfig 6.31 ou superior) e
+      funciona em qualquer distribuição Linux que forneça Qt 6 e KDE
+      Frameworks 6.
     </p>
   </description>
   <launchable type="desktop-id">@KSTM_APP_ID@.desktop</launchable>

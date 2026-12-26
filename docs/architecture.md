@@ -20,8 +20,10 @@ src/ui/       MainWindow, ProfileDialog, TunnelDialog, stateutils
 `kstm-core` contains the domain, SSH and configuration code and depends only on
 Qt Core and Qt Network. `kstm-ui` adds Qt Widgets and KDE Frameworks 6
 (`KConfigCore`, `KCoreAddons`, `KDBusAddons`, `KI18n`, `KNotifications`,
-`KStatusNotifierItem`, `KWidgetsAddons`). The `kstm` executable only wires the
-dependencies together and starts the application.
+`KStatusNotifierItem`, `KWidgetsAddons`). The UI layer supports KConfig 6.31
+and newer; calls that changed in KConfig 6.33 are isolated in the
+`syncConfigGroup()` compatibility helper in `src/ui/mainwindow.cpp`. The `kstm`
+executable only wires the dependencies together and starts the application.
 
 ## Domain
 
