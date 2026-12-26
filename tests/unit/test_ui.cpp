@@ -4,9 +4,12 @@
 #include "domain/profile.h"
 #include "domain/tunnel.h"
 #include "ui/profiledialog.h"
+#include "ui/stateutils.h"
 #include "ui/tunneldialog.h"
 
 #include <QComboBox>
+#include <QFile>
+#include <QImage>
 #include <QLineEdit>
 #include <QSpinBox>
 #include <QTest>
@@ -44,6 +47,7 @@ class TestUi : public QObject
     void tunnelDialogValidatesLocalDestination();
     void tunnelDialogAllowsEmptyDestinationForSocks();
     void profileDialogValidatesProfileAndDuplicateName();
+    void appIconProvidesVisiblePixmap();
 };
 
 void TestUi::tunnelDialogRoundTripsTunnel()
@@ -146,6 +150,32 @@ void TestUi::profileDialogValidatesProfileAndDuplicateName()
     QCOMPARE(result.name, QStringLiteral("New name"));
     QCOMPARE(result.tunnels.size(), 1);
     QCOMPARE(result.tunnels.first().type, TunnelType::Dynamic);
+}
+
+void TestUi::appIconProvidesVisiblePixmap()
+{
+    QVERIFY2(QFile::exists(QStringLiteral(":/icons/kstm.svg")),
+             "Embedded application icon resource is missing");
+
+    const QIcon icon = appIcon();
+    QVERIFY(!icon.isNull());
+    const QImage image = icon.pixmap(32, 32).toImage();
+    QVERIFY(!image.isNull());
+
+    bool hasColoredOpaquePixel = false;
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const QColor color = image.pixelColor(x, y);
+            if (color.alpha() > 0 && color.saturation() > 0) {
+                hasColoredOpaquePixel = true;
+                break;
+            }
+        }
+        if (hasColoredOpaquePixel) {
+            break;
+        }
+    }
+    QVERIFY2(hasColoredOpaquePixel, "Application icon rendered blank or white");
 }
 
 QTEST_MAIN(TestUi)

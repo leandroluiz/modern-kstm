@@ -15,7 +15,6 @@ path = [
   "CHANGELOG.md",
   "LICENSE",
   "CMakePresets.json",
-  "po/**",
   "icons/*.svg",
   "data/*.in",
   "docs/**",

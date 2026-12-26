@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: |
           dnf install -y --setopt=install_weak_deps=False \
-            cmake ninja-build gcc-c++ gettext \
+            cmake ninja-build gcc-c++ \
             qt6-qtbase-devel \
             kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
             kf6-ki18n-devel kf6-knotifications-devel \
@@ -101,7 +101,7 @@ jobs:
       - name: Install dependencies
         run: |
           dnf install -y --setopt=install_weak_deps=False \
-            cmake ninja-build gcc-c++ gettext curl tar gzip python3 \
+            cmake ninja-build gcc-c++ curl tar gzip python3 \
             qt6-qtbase-devel \
             kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
             kf6-ki18n-devel kf6-knotifications-devel \

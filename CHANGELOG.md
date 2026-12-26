@@ -8,6 +8,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-26
+
+### Fixed
+
+- Fixed the embedded application icon resource so the window, menu and system
+  tray icons render correctly instead of appearing blank or white.
+
+### Changed
+
+- Made the user interface and desktop/AppStream metadata English-only,
+  removed the Brazilian Portuguese translation catalog and forced English
+  locale settings regardless of the system locale.
+
 ## [1.0.1] - 2026-12-26
 
 ### Changed

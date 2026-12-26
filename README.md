@@ -39,7 +39,7 @@ using the system `ssh` client (OpenSSH) for every connection.
 - CLI: `--connect <profile>`, `--disconnect <profile>`, `--minimized`.
 - Preferences via KConfig (`~/.config/kstmrc`) and autostart
   (`~/.config/autostart/<app-id>.desktop`).
-- Interface translated into Brazilian Portuguese (`pt_BR`).
+- English-only user interface.
 - GPL-3.0-or-later license, REUSE compliance and credits to the original
   authors.
 
@@ -78,16 +78,17 @@ avoid APIs introduced after KConfig 6.31 so they remain compatible with KDE
 Plasma 6.7.5 systems. Any Linux distribution providing these libraries can
 build and run the application.
 
-Build dependencies: CMake 3.24+, Ninja, a C++20 compiler, Gettext, Qt 6 Base,
-the KDE Frameworks 6 modules listed above and the OpenSSH client. Integration
-tests additionally require `sshd` and `ssh-keygen`.
+Build dependencies: CMake 3.24+, Ninja, a C++20 compiler, Qt 6 Base and the
+Qt 6 SVG image format plugin, the KDE Frameworks 6 modules listed above and
+the OpenSSH client. Integration tests additionally require `sshd` and
+`ssh-keygen`.
 
 Example installation on Fedora-based systems (used as the CI container
 environment; use the equivalent packages for your distribution):
 
 ```bash
-sudo dnf install cmake ninja-build gcc-c++ gettext \
-  qt6-qtbase-devel \
+sudo dnf install cmake ninja-build gcc-c++ \
+  qt6-qtbase-devel qt6-qtsvg \
   kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
   kf6-ki18n-devel kf6-knotifications-devel \
   kf6-kstatusnotifieritem-devel kf6-kwidgetsaddons-devel \
@@ -234,7 +235,6 @@ src/
   ui/         main window, dialogs, tray and notifications
 data/         desktop entry and AppStream templates
 icons/        SVG icon
-po/           translations (pt_BR)
 tests/        unit tests and sshd integration tests
 packaging/    RPM spec and Flatpak manifest
 scripts/      build and security scan helper scripts

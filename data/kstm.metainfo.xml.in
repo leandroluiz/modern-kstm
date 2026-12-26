@@ -7,7 +7,6 @@
   <project_license>GPL-3.0-or-later</project_license>
   <name>Modern KSTM</name>
   <summary>Manage SSH tunnels with OpenSSH</summary>
-  <summary xml:lang="pt_BR">Gerencie túneis SSH com o OpenSSH</summary>
   <description>
     <p>
       Modern KSTM is a KDE application for creating, organizing and supervising
@@ -23,16 +22,6 @@
       Requires KDE Plasma 6.7.5 or newer (KConfig 6.31 or newer) and runs on
       any Linux distribution that provides Qt 6 and KDE Frameworks 6.
     </p>
-    <p xml:lang="pt_BR">
-      Modern KSTM é um aplicativo KDE para criar, organizar e supervisionar
-      túneis de redirecionamento de portas SSH usando o cliente OpenSSH do
-      sistema. Ele oferece suporte a encaminhamento local (-L), remoto (-R) e
-      dinâmico SOCKS5 (-D), múltiplos perfis, reconexão automática, bandeja do
-      sistema, notificações e importação de configurações legadas do KSTM e do
-      gSTM. Requer KDE Plasma 6.7.5 ou superior (KConfig 6.31 ou superior) e
-      funciona em qualquer distribuição Linux que forneça Qt 6 e KDE
-      Frameworks 6.
-    </p>
   </description>
   <launchable type="desktop-id">@KSTM_APP_ID@.desktop</launchable>
   <provides>
@@ -41,12 +30,16 @@
   <url type="homepage">https://github.com/leandroluiz/modern-kstm</url>
   <url type="bugtracker">https://github.com/leandroluiz/modern-kstm/issues</url>
   <url type="vcs-browser">https://github.com/leandroluiz/modern-kstm</url>
-  <translation type="gettext">kstm</translation>
   <content_rating type="oars-1.1"/>
   <developer id="io.github.kstm">
     <name>Modern KSTM contributors</name>
   </developer>
   <releases>
+    <release version="1.0.2" date="2026-12-26">
+      <description>
+        <p>Fixed the embedded application and tray icon and made the interface English-only.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-26">
       <description>
         <p>Compatibility fix for KConfig 6.31 and application rename to Modern KSTM.</p>

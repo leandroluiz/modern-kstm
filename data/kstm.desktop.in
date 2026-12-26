@@ -1,16 +1,13 @@
 [Desktop Entry]
 Type=Application
 Name=Modern KSTM
-Name[pt_BR]=Modern KSTM
 Comment=Manage SSH tunnels with OpenSSH
-Comment[pt_BR]=Gerencie túneis SSH com o OpenSSH
 Exec=kstm
 TryExec=kstm
 Icon=@KSTM_APP_ID@
 Terminal=false
 Categories=Network;
-Keywords=ssh;tunnel;tunnelamento;port forwarding;proxy;SOCKS;
-Keywords[pt_BR]=ssh;túnel;redirecionamento de portas;proxy;SOCKS;
+Keywords=ssh;tunnel;port forwarding;proxy;SOCKS;
 StartupNotify=true
 StartupWMClass=kstm
 SingleMainWindow=true

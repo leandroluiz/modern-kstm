@@ -8,6 +8,18 @@
 #include <QPainter>
 #include <QPixmap>
 
+// The icon is compiled into the static kstm-ui library. Without an explicit
+// reference to the resource initializer the linker drops qrc_resources.cpp and
+// the application icon, including the tray icon, resolves to nothing.
+static void initKstmResources()
+{
+    static const bool initialized = [] {
+        Q_INIT_RESOURCE(resources);
+        return true;
+    }();
+    Q_UNUSED(initialized);
+}
+
 namespace kstm::ui {
 
 QString stateDisplayName(ConnectionState state)
@@ -76,7 +88,12 @@ QString tunnelTypeDisplayName(TunnelType type)
 
 QIcon appIcon()
 {
-    return QIcon(QStringLiteral(":/icons/kstm.svg"));
+    initKstmResources();
+    QIcon icon(QStringLiteral(":/icons/kstm.svg"));
+    if (icon.isNull() || icon.pixmap(32, 32).isNull()) {
+        icon = QIcon::fromTheme(QStringLiteral(KSTM_APP_ID));
+    }
+    return icon;
 }
 
 } // namespace kstm::ui

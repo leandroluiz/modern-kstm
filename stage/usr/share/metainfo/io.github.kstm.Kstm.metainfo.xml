@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component type="desktop-application">
+  <id>io.github.kstm.Kstm</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Modern KSTM</name>
+  <summary>Manage SSH tunnels with OpenSSH</summary>
+  <description>
+    <p>
+      Modern KSTM is a KDE application for creating, organizing and supervising
+      SSH port-forwarding tunnels using the system OpenSSH client.
+    </p>
+    <p>
+      It supports local (-L), remote (-R) and dynamic SOCKS5 (-D) forwarding,
+      multiple profiles, automatic reconnection with backoff, system tray
+      integration, desktop notifications and import of legacy KSTM and gSTM
+      configurations.
+    </p>
+    <p>
+      Requires KDE Plasma 6.7.5 or newer (KConfig 6.31 or newer) and runs on
+      any Linux distribution that provides Qt 6 and KDE Frameworks 6.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.kstm.Kstm.desktop</launchable>
+  <provides>
+    <binary>kstm</binary>
+  </provides>
+  <url type="homepage">https://github.com/leandroluiz/modern-kstm</url>
+  <url type="bugtracker">https://github.com/leandroluiz/modern-kstm/issues</url>
+  <url type="vcs-browser">https://github.com/leandroluiz/modern-kstm</url>
+  <content_rating type="oars-1.1"/>
+  <developer id="io.github.kstm">
+    <name>Modern KSTM contributors</name>
+  </developer>
+  <releases>
+    <release version="1.0.2" date="2026-12-26">
+      <description>
+        <p>Fixed the embedded application and tray icon and made the interface English-only.</p>
+      </description>
+    </release>
+    <release version="1.0.1" date="2026-12-26">
+      <description>
+        <p>Compatibility fix for KConfig 6.31 and application rename to Modern KSTM.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>First stable release of Modern KSTM.</p>
+        <ul>
+          <li>Local, remote and dynamic SSH tunnels managed by profiles.</li>
+          <li>Legacy KSTM and gSTM configuration import.</li>
+          <li>System tray, notifications, single-instance D-Bus activation and CLI control.</li>
+          <li>Automatic restart with exponential backoff and safe process supervision.</li>
+          <li>Unit and OpenSSH integration test suites.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

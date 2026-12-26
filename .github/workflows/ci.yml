@@ -31,8 +31,8 @@ jobs:
       - name: Install build dependencies
         run: |
           dnf install -y --setopt=install_weak_deps=False \
-            cmake ninja-build gcc-c++ gettext \
-            qt6-qtbase-devel \
+            cmake ninja-build gcc-c++ \
+            qt6-qtbase-devel qt6-qtsvg \
             kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
             kf6-ki18n-devel kf6-knotifications-devel \
             kf6-kstatusnotifieritem-devel kf6-kwidgetsaddons-devel \
@@ -69,4 +69,4 @@ jobs:
           test -f stage/usr/share/applications/io.github.kstm.Kstm.desktop
           test -f stage/usr/share/metainfo/io.github.kstm.Kstm.metainfo.xml
           test -f stage/usr/share/icons/hicolor/scalable/apps/io.github.kstm.Kstm.svg
-          test -f stage/usr/share/locale/pt_BR/LC_MESSAGES/kstm.mo
+          test ! -e stage/usr/share/locale/pt_BR/LC_MESSAGES/kstm.mo

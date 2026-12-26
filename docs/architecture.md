@@ -120,6 +120,12 @@ the profile ID.
   `ProfileManager::shutdown()` and exits the event loop.
 - `main.cpp` creates `KDBusService(Unique | NoExitOnFailure)`, processes CLI
   options and forwards new invocations to the existing instance. `--minimized`
-  keeps the window hidden; without it, the window is shown.
+  keeps the window hidden; without it, the window is shown. The interface is
+  English-only: `main.cpp` configures Qt and KI18n for English and no gettext
+  catalogs are installed.
+- The application icon is embedded as a Qt resource in `kstm-ui`. Because the
+  library is static, `appIcon()` initializes the resource explicitly so the
+  linker keeps the resource object and the window, tray and menu icons are not
+  empty.
 - `AutostartManager` writes/removes the autostart desktop file with
   `Exec=<path> --minimized`.

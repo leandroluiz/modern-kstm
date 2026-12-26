@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 Name:           kstm-modern
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        KDE SSH tunnel manager powered by OpenSSH
 
@@ -15,7 +15,6 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  cmake >= 3.24
 BuildRequires:  ninja-build
 BuildRequires:  gcc-c++
-BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  appstream
 BuildRequires:  qt6-qtbase-devel
@@ -67,9 +66,11 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/io.github.kstm.K
 %{_datadir}/applications/io.github.kstm.Kstm.desktop
 %{_datadir}/metainfo/io.github.kstm.Kstm.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/io.github.kstm.Kstm.svg
-%{_datadir}/locale/*/LC_MESSAGES/kstm.mo
 
 %changelog
+* Sat Dec 26 2026 Modern KSTM contributors <kstm-modern@localhost> - 1.0.2-1
+- Fix the embedded application and tray icon and make the interface English-only.
+
 * Sat Dec 26 2026 Modern KSTM contributors <kstm-modern@localhost> - 1.0.1-1
 - Fix runtime compatibility with KConfig 6.31.
 

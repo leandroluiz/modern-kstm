@@ -15,8 +15,10 @@
 #include <QApplication>
 #include <QCommandLineOption>
 #include <QCommandLineParser>
+#include <QLocale>
 #include <QMessageBox>
 #include <QStandardPaths>
+#include <QStringList>
 
 using namespace kstm;
 
@@ -45,7 +47,9 @@ void applyCommandLine(QCommandLineParser& parser, ui::MainWindow& window)
 
 int main(int argc, char** argv)
 {
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
     QApplication app(argc, argv);
+    KLocalizedString::setLanguages(QStringList{QStringLiteral("en")});
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kstm"));
 
     KAboutData about(QStringLiteral("kstm"), i18n("Modern KSTM"), QStringLiteral(KSTM_VERSION),

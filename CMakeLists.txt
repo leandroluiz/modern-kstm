@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.24)
 
-project(kstm-modern VERSION 1.0.1 LANGUAGES CXX)
+project(kstm-modern VERSION 1.0.2 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CTest)
@@ -21,7 +21,6 @@ option(KSTM_BUILD_INTEGRATION_TESTS "Build tests that require a local sshd and s
 
 add_compile_definitions(
     KSTM_APP_ID="${KSTM_APP_ID}"
-    TRANSLATION_DOMAIN="kstm"
     KSTM_VERSION="${PROJECT_VERSION}"
 )
 
@@ -105,9 +104,6 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${KSTM_APP_ID}.metainfo.xml"
 install(FILES icons/kstm.svg
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
     RENAME "${KSTM_APP_ID}.svg")
-
-find_package(Gettext REQUIRED)
-ki18n_install(po)
 
 if(KSTM_BUILD_TESTS)
     enable_testing()

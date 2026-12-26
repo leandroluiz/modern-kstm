@@ -54,6 +54,8 @@ bash scripts/security/scan-runtime-deps.sh /tmp/kstm-runtime-rootfs grype-deps.s
   newer KDE Frameworks headers. In particular, do not use KConfig 6.33-only
   APIs such as `syncNow()`; use the compatibility helper in
   `src/ui/mainwindow.cpp`.
+- Keep user-visible interface strings and desktop/AppStream metadata in
+  English.
 - Never run `ssh` through a shell; use argument lists.
 - Do not store passwords, private keys or tokens.
 - Keep the default bind address `127.0.0.1` and never add `-g` implicitly.
