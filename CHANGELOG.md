@@ -3,39 +3,38 @@
 
 # Changelog
 
-Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
+All notable changes to this project will be documented in this file.
 
-O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
-e o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] - 2026-12-26
 
-### Adicionado
+### Added
 
-- Primeira versão estável do Modern KSTM, com suporte declarado a KDE Plasma
-  6.7.5 ou superior, sem foco em uma distribuição específica.
-- Modelo de perfis e túneis com validação e suporte a `-L`, `-R` e `-D`.
-- Armazenamento JSON versionado (`schema v1`) com escrita atômica e permissão
-  `0600`.
-- Importadores para configurações legadas do KSTM e do gSTM.
-- Geração segura do comando OpenSSH com keepalive, `ExitOnForwardFailure=yes`,
-  timeout e suporte opcional a `ksshaskpass`.
-- Supervisão de processos com máquina de estados, captura de stderr, parada
-  graciosa com timeout e reconexão automática com backoff exponencial.
-- Gerenciador de perfis com bloqueio de edição/remoção durante conexões ativas
-  e autoconcxão de perfis marcados.
-- Interface Qt 6 Widgets / KDE Frameworks 6 com lista de perfis, detalhes,
-  preview do comando, tabela de túneis, log, editor de perfis/túneis, bandeja
-  do sistema, notificações, instância única e CLI.
-- Autostart via arquivo desktop e preferências via KConfig.
-- Tradução para português do Brasil.
-- Testes unitários com QTest e testes de integração com um `sshd` local
-  cobrindo túneis locais, remotos e SOCKS5.
-- Empacotamento RPM (spec para sistemas baseados em RPM) e bundle Flatpak.
-- Metadados desktop, AppStream e ícone SVG.
-- CI no GitHub Actions usando container Fedora 44 apenas como ambiente de build.
-- Pipeline de segurança com CodeQL, `clang-tidy`, `cppcheck`, `flawfinder`,
-  Trivy (segredos e misconfigurações no repositório), Grype (vulnerabilidades
-  em dependências de runtime), Dependency Review e Dependabot.
-- Release com apenas binário empacotado (`.tar.gz`), RPM e Flatpak.
-- Documentação de arquitetura, segurança, contribuição e formatação REUSE.
+- First stable release of Modern KSTM, with declared support for KDE Plasma
+  6.7.5 or newer and no focus on a specific distribution.
+- Profile and tunnel model with validation and support for `-L`, `-R` and `-D`.
+- Versioned JSON storage (`schema v1`) with atomic writes and mode `0600`.
+- Importers for legacy KSTM and gSTM configurations.
+- Secure OpenSSH command generation with keepalive,
+  `ExitOnForwardFailure=yes`, timeout and optional `ksshaskpass` support.
+- Process supervision with a state machine, stderr capture, graceful stop with
+  timeout and automatic reconnection with exponential backoff.
+- Profile manager that blocks editing/removal of active profiles and
+  auto-connects profiles marked for it.
+- Qt 6 Widgets / KDE Frameworks 6 interface with profile list, details, command
+  preview, tunnel table, log, profile/tunnel editor, system tray, notifications,
+  single-instance behavior and CLI.
+- Autostart via desktop file and preferences via KConfig.
+- Brazilian Portuguese translation.
+- QTest unit tests and integration tests with a local `sshd` covering local,
+  remote and SOCKS5 tunnels.
+- RPM packaging (spec for RPM-based systems) and Flatpak bundle.
+- Desktop, AppStream and SVG icon metadata.
+- GitHub Actions CI using a Fedora 44 container only as a build environment.
+- Security pipeline with CodeQL, `clang-tidy`, `cppcheck`, `flawfinder`, Trivy
+  (repository secrets and misconfigurations), Grype (runtime dependency
+  vulnerabilities), Dependency Review and Dependabot.
+- Release containing only the packaged binary (`.tar.gz`), RPM and Flatpak.
+- Architecture, security, contribution and REUSE compliance documentation.

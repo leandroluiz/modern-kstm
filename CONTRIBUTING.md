@@ -1,27 +1,27 @@
 <!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# Contribuindo com o Modern KSTM
+# Contributing to Modern KSTM
 
-Obrigado pelo interesse! Contribuições são bem-vindas.
+Thank you for your interest! Contributions are welcome.
 
-## Licença e créditos
+## License and credits
 
-Ao enviar uma contribuição você concorda em licenciá-la sob
-**GPL-3.0-or-later**. Todo arquivo novo deve conter cabeçalho SPDX
-(`SPDX-FileCopyrightText` e `SPDX-License-Identifier`) ou estar coberto por
-`REUSE.toml`. Rode `reuse lint` antes de abrir um pull request.
+By submitting a contribution, you agree to license it under
+**GPL-3.0-or-later**. Every new file must contain an SPDX header
+(`SPDX-FileCopyrightText` and `SPDX-License-Identifier`) or be covered by
+`REUSE.toml`. Run `reuse lint` before opening a pull request.
 
-Não copie código dos projetos legados KSTM ou gSTM. Use-os apenas como
-referência de comportamento e formato de arquivo.
+Do not copy code from the legacy KSTM or gSTM projects. Use them only as a
+reference for behavior and file format.
 
-## Fluxo de desenvolvimento
+## Development workflow
 
-1. Descreva o problema ou recurso em uma issue.
-2. Escreva ou atualize os testes primeiro (TDD é esperado para domínio,
-   command builder, config, importadores e supervisão de processos).
-3. Implemente a menor mudança que faça os testes passarem.
-4. Rode build, testes e verificações de estilo localmente:
+1. Describe the problem or feature in an issue.
+2. Write or update tests first (TDD is expected for domain, command builder,
+   config, importers and process supervision).
+3. Implement the smallest change that makes the tests pass.
+4. Run the build, tests and style checks locally:
 
 ```bash
 cmake --preset debug
@@ -32,7 +32,7 @@ find src tests -type f \( -name '*.cpp' -o -name '*.h' \) \
 reuse lint
 ```
 
-Para reproduzir as verificações de segurança da pipeline:
+To reproduce the pipeline security checks:
 
 ```bash
 run-clang-tidy -p build/debug -quiet -header-filter="^${PWD}/src/" "${PWD}/src"
@@ -45,23 +45,23 @@ trivy fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL \
 bash scripts/security/scan-runtime-deps.sh /tmp/kstm-runtime-rootfs grype-deps.sarif
 ```
 
-## Diretrizes
+## Guidelines
 
-- C++20, Qt 6 Widgets e KDE Frameworks 6; o alvo é KDE Plasma 6.7.5 ou
-  superior, sem foco em distribuição específica. Evite dependências
-  desnecessárias.
-- Nunca execute `ssh` via shell; use argumentos em lista.
-- Não armazene senhas, chaves privadas ou tokens.
-- Mantenha o bind padrão `127.0.0.1` e nunca adicione `-g` implicitamente.
-- Preserve o comportamento padrão de verificação de chave de host do OpenSSH.
-- Mudanças de esquema JSON exigem incremento de `version` e teste de
-  migração/compatibilidade.
-- Atualize a documentação e o `CHANGELOG.md` quando o comportamento visível
-  mudar.
+- C++20, Qt 6 Widgets and KDE Frameworks 6; the target is KDE Plasma 6.7.5 or
+  newer, without focusing on a specific distribution. Avoid unnecessary
+  dependencies.
+- Never run `ssh` through a shell; use argument lists.
+- Do not store passwords, private keys or tokens.
+- Keep the default bind address `127.0.0.1` and never add `-g` implicitly.
+- Preserve OpenSSH's default host-key checking behavior.
+- JSON schema changes require incrementing `version` and adding a
+  migration/compatibility test.
+- Update the documentation and `CHANGELOG.md` when user-visible behavior
+  changes.
 
-## Testes de integração
+## Integration tests
 
-Os testes de integração usam o `sshd` local e chaves temporárias; não precisam
-de rede externa nem de privilégios especiais (no container, `sshd` roda como
-root com `UsePAM yes`). Eles são habilitados por
-`-DKSTM_BUILD_INTEGRATION_TESTS=ON` e ficam em `tests/integration/`.
+Integration tests use the local `sshd` and temporary keys; they do not require
+external network access or special privileges (in the container, `sshd` runs as
+root with `UsePAM yes`). They are enabled with
+`-DKSTM_BUILD_INTEGRATION_TESTS=ON` and live in `tests/integration/`.

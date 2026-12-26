@@ -1,15 +1,15 @@
 <!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# Arquitetura
+# Architecture
 
-## Visão geral
+## Overview
 
-O Modern KSTM separa o núcleo testável (sem dependência de UI) da camada de
-interface:
+Modern KSTM separates the testable core (with no UI dependency) from the
+interface layer:
 
 ```text
-src/domain/   Profile, Tunnel, ConnectionState, validação
+src/domain/   Profile, Tunnel, ConnectionState, validation
 src/ssh/      buildSshCommand, SshProcess, QProcessSshProcess,
               Scheduler, ConnectionController, ProfileManager
 src/config/   ProfileStore (JSON v1), LegacyImporter (KSTM/gSTM)
@@ -17,27 +17,29 @@ src/app/      AutostartManager, main.cpp (CLI, D-Bus, KConfig)
 src/ui/       MainWindow, ProfileDialog, TunnelDialog, stateutils
 ```
 
-`kstm-core` contém domínio, SSH e configuração e depende apenas de Qt Core e
-Qt Network. `kstm-ui` adiciona Qt Widgets e KDE Frameworks 6
+`kstm-core` contains the domain, SSH and configuration code and depends only on
+Qt Core and Qt Network. `kstm-ui` adds Qt Widgets and KDE Frameworks 6
 (`KConfigCore`, `KCoreAddons`, `KDBusAddons`, `KI18n`, `KNotifications`,
-`KStatusNotifierItem`, `KWidgetsAddons`). O executável `kstm` apenas monta as
-dependências e inicia o aplicativo.
+`KStatusNotifierItem`, `KWidgetsAddons`). The `kstm` executable only wires the
+dependencies together and starts the application.
 
-## Domínio
+## Domain
 
 - `Tunnel`: `id`, `name`, `type` (`local`, `remote`, `dynamic`), `bindAddress`,
   `listenPort`, `remoteHost`, `remotePort`, `enabled`.
-- `Profile`: `id`, `name`, `host`, `port` (0 = padrão do SSH), `user`,
+- `Profile`: `id`, `name`, `host`, `port` (0 = SSH default), `user`,
   `identityFile`, `askpass`, `acceptNewHostKeys`, `autoConnect`, `autoRestart`,
-  `maxRestarts` e lista de túneis.
-- `validateProfile`/`validateTunnel` impedem nomes vazios, hosts inválidos,
-  opções disfarçadas de valores (`-...`), portas fora de 1–65535, bind vazio,
-  túneis habilitados sem porta de escuta etc. Lista vazia de túneis gera aviso
-  (não erro) e `0.0.0.0`/`*` em bind gera aviso de exposição.
+  `maxRestarts` and a list of tunnels.
+- `validateProfile`/`validateTunnel` reject empty names, invalid hosts, options
+  disguised as values (`-...`), ports outside 1–65535, empty bind addresses,
+  enabled tunnels without a listen port and similar issues. An empty tunnel
+  list produces a warning (not an error), and `0.0.0.0`/`*` as bind address
+  produces an exposure warning.
 
-## Comando SSH
+## SSH command
 
-`buildSshCommand(profile, askpassPath)` retorna programa + argumentos + ambiente:
+`buildSshCommand(profile, askpassPath)` returns the program, arguments and
+environment:
 
 ```text
 ssh -N -T \
@@ -47,74 +49,75 @@ ssh -N -T \
     -o ServerAliveCountMax=3 \
     [-o StrictHostKeyChecking=accept-new] \
     [-o NumberOfPasswordPrompts=1 | -o BatchMode=yes] \
-    [-p porta] [-l usuário] [-i identidade] \
-    -L bind:porta:destino:porta ... \
-    -R bind:porta:destino:porta ... \
-    -D bind:porta ... \
+    [-p port] [-l user] [-i identity] \
+    -L bind:port:destination:port ... \
+    -R bind:port:destination:port ... \
+    -D bind:port ... \
     host
 ```
 
-- `SSH_ASKPASS` e `SSH_ASKPASS_REQUIRE=force` são definidos somente quando o
-  perfil permite askpass e um executável `ksshaskpass` foi encontrado. Nesse
-  caso usa-se `NumberOfPasswordPrompts=1`; caso contrário usa-se
-  `BatchMode=yes`.
-- Hosts IPv6 são formatados como `[endereço]`.
-- O destino é sempre o último argumento.
-- Nunca é adicionado `-g`.
+- `SSH_ASKPASS` and `SSH_ASKPASS_REQUIRE=force` are set only when the profile
+  allows askpass and a `ksshaskpass` executable was found. In that case,
+  `NumberOfPasswordPrompts=1` is used; otherwise, `BatchMode=yes` is used.
+- IPv6 hosts are formatted as `[address]`.
+- The destination is always the last argument.
+- `-g` is never added.
 
-## Supervisão de processos
+## Process supervision
 
-`SshProcess` é a interface abstrata de processo; `QProcessSshProcess` usa
-`QProcess` com stdin nulo e canais separados, encaminha stderr incrementalmente
-e define `PR_SET_PDEATHSIG=SIGTERM` no Linux. Um `Scheduler` injetável
-(`QtScheduler` em produção, `FakeScheduler` nos testes) agenda timeouts e
-reconexões.
+`SshProcess` is the abstract process interface; `QProcessSshProcess` uses
+`QProcess` with null stdin and separate channels, forwards stderr incrementally
+and sets `PR_SET_PDEATHSIG=SIGTERM` on Linux. An injectable `Scheduler`
+(`QtScheduler` in production, `FakeScheduler` in tests) schedules timeouts and
+reconnections.
 
-`ConnectionController` implementa a máquina de estados:
+`ConnectionController` implements the state machine:
 
 ```text
 Disconnected --start--> Connecting --started--> Connected
-Connected/Connecting --saída inesperada--> Restarting --timer--> Connecting
-qualquer estado ativo --disconnect--> Stopping --finished--> Disconnected
-falha definitiva / failedToStart --> Error
+Connected/Connecting --unexpected exit--> Restarting --timer--> Connecting
+any active state --disconnect--> Stopping --finished--> Disconnected
+permanent failure / failedToStart --> Error
 ```
 
-- `autoRestart` tenta até `maxRestarts` com atraso exponencial a partir de
-  `baseRestartDelayMs` (1000 ms), limitado a `maxRestartDelayMs` (60000 ms).
-- `failure` é emitido apenas ao entrar em `Error` definitivo.
-- `disconnect()` durante `Restarting` cancela o timer; durante `Stopping`
-  agenda `kill()` após `stopTimeoutMs` (5000 ms).
-- `start()` manual zera o contador de tentativas; `failedToStart` não tenta
-  reconectar.
-- O destrutor encerra e mata o processo para não deixar túneis órfãos.
+- `autoRestart` retries up to `maxRestarts` times with exponential delay
+  starting at `baseRestartDelayMs` (1000 ms), capped at `maxRestartDelayMs`
+  (60000 ms).
+- `failure` is emitted only when entering the permanent `Error` state.
+- `disconnect()` during `Restarting` cancels the timer; during `Stopping`, it
+  schedules `kill()` after `stopTimeoutMs` (5000 ms).
+- A manual `start()` resets the attempt counter; `failedToStart` does not retry.
+- The destructor stops and kills the process so orphan tunnels are not left
+  behind.
 
-`ProfileManager` mantém o catálogo de perfis, cria um `ConnectionController`
-por perfil sob demanda, bloqueia edição/remoção de perfis ativos, persiste
-mudanças via `ProfileStore` e propaga sinais com o ID do perfil.
+`ProfileManager` maintains the profile catalog, creates one
+`ConnectionController` per profile on demand, blocks editing/removal of active
+profiles, persists changes through `ProfileStore` and propagates signals with
+the profile ID.
 
-## Persistência e importação
+## Persistence and import
 
-- `ProfileStore` lê/grava JSON com `"version": 1` e array `"profiles"`.
-  Campos ausentes usam padrões; IDs ausentes recebem UUID v4. Arquivos
-  inexistentes carregam como lista vazia. Versão desconhecida ou JSON inválido
-  retornam erro. A gravação usa `QSaveFile` e permissão `0600`.
-- `LegacyImporter` reconhece XML do KSTM e arquivos `.gstm` do gSTM. Para o
-  KSTM, `allowRemote=true` em túnel local vira bind `0.0.0.0`. Para o gSTM,
-  `preset=1` limpa porta/usuário/identidade e usa o host como alias SSH;
-  `maxrestarts` ausente vira 3.
-- Importações via `ProfileManager::importProfiles` geram novos IDs e renomeiam
-  duplicados com sufixo ` (2)`, ` (3)`...
+- `ProfileStore` reads and writes JSON with `"version": 1` and a `"profiles"`
+  array. Missing fields use defaults; missing IDs receive a UUID v4.
+  Non-existent files load as an empty list. An unknown version or invalid JSON
+  returns an error. Writes use `QSaveFile` and mode `0600`.
+- `LegacyImporter` recognizes KSTM XML and gSTM `.gstm` files. For KSTM,
+  `allowRemote=true` on a local tunnel becomes bind address `0.0.0.0`. For gSTM,
+  `preset=1` clears port/user/identity and uses the host as an SSH alias; a
+  missing `maxrestarts` becomes 3.
+- Imports through `ProfileManager::importProfiles` generate new IDs and rename
+  duplicates with the suffix ` (2)`, ` (3)`...
 
-## Interface e ciclo de vida
+## Interface and lifecycle
 
-- `MainWindow` usa `KStatusNotifierItem` para bandeja e menu de contexto com
-  ações por perfil, `KNotification` para falhas e `KSharedConfig` para
-  preferências (`CloseToTray`, `ShowNotifications`, `Geometry`).
-- Fechar a janela esconde na bandeja quando `CloseToTray` está ativo. "Sair"
-  marca `m_quitting`, salva geometria, chama `ProfileManager::shutdown()` e
-  encerra o loop de eventos.
-- `main.cpp` cria `KDBusService(Unique | NoExitOnFailure)`, processa opções de
-  CLI e entrega novas invocações à instância existente. `--minimized` mantém a
-  janela oculta; sem ele a janela é exibida.
-- `AutostartManager` grava/remove o desktop file de autostart com
-  `Exec=<caminho> --minimized`.
+- `MainWindow` uses `KStatusNotifierItem` for the tray and context menu with
+  per-profile actions, `KNotification` for failures and `KSharedConfig` for
+  preferences (`CloseToTray`, `ShowNotifications`, `Geometry`).
+- Closing the window hides it in the tray when `CloseToTray` is enabled.
+  **Quit** sets `m_quitting`, saves the geometry, calls
+  `ProfileManager::shutdown()` and exits the event loop.
+- `main.cpp` creates `KDBusService(Unique | NoExitOnFailure)`, processes CLI
+  options and forwards new invocations to the existing instance. `--minimized`
+  keeps the window hidden; without it, the window is shown.
+- `AutostartManager` writes/removes the autostart desktop file with
+  `Exec=<path> --minimized`.

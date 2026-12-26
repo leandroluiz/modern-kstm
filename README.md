@@ -5,82 +5,83 @@
 
 ![CI](https://github.com/leandroluiz/modern-kstm/actions/workflows/ci.yml/badge.svg)
 
-Gerenciador de túneis SSH para KDE, escrito em C++20 com Qt 6 Widgets e KDE
-Frameworks 6. Tem como alvo o **KDE Plasma 6.7.5 ou superior** e não é específico
-de uma distribuição Linux. É uma reescrita moderna inspirada no KSTM original e
-no gSTM, usando o cliente `ssh` do sistema (OpenSSH) para toda a conexão.
+KDE SSH tunnel manager written in C++20 with Qt 6 Widgets and KDE Frameworks 6.
+It targets **KDE Plasma 6.7.5 or newer** and is not tied to a specific Linux
+distribution. It is a modern rewrite inspired by the original KSTM and gSTM,
+using the system `ssh` client (OpenSSH) for every connection.
 
-## Recursos
+## Features
 
-- Perfis de conexão com túneis locais (`-L`), remotos (`-R`) e dinâmicos
-  SOCKS5 (`-D`).
-- Bind padrão em `127.0.0.1`; nunca adiciona `-g` implicitamente.
-- Processo `ssh` executado com `-N -T`, `ExitOnForwardFailure=yes`,
-  `ConnectTimeout=10`, keepalive (`ServerAliveInterval=30`,
+- Connection profiles with local (`-L`), remote (`-R`) and dynamic SOCKS5
+  (`-D`) tunnels.
+- Default bind address `127.0.0.1`; it never implicitly adds `-g`.
+- `ssh` process started with `-N -T`, `ExitOnForwardFailure=yes`,
+  `ConnectTimeout=10` and keepalive (`ServerAliveInterval=30`,
   `ServerAliveCountMax=3`).
-- Supervisão com máquina de estados
+- Supervision with a state machine
   (`Disconnected`, `Connecting`, `Connected`, `Restarting`, `Stopping`,
-  `Error`), stderr capturado no log e reconexão automática com backoff
-  exponencial (1 s até 60 s, limite configurável por perfil).
-- Encerramento gracioso com `SIGTERM` e `SIGKILL` após timeout; no Linux os
-  processos filhos recebem `PR_SET_PDEATHSIG` para evitar processos órfãos.
-- **Nenhuma senha é armazenada.** A autenticação usa chaves, `ssh-agent`,
-  `~/.ssh/config` e, opcionalmente, `ksshaskpass` via `SSH_ASKPASS`.
-- Perfis em JSON versionado (`schema v1`) em
-  `~/.config/kstm-modern/profiles.json`, com escrita atômica (`QSaveFile`) e
-  permissão `0600`.
-- Importação de configurações legadas do KSTM (`*.xml`/`*.gstm`) e do gSTM
-  (`~/.config/gSTM/*.gstm`).
-- Janela principal com lista de perfis, detalhes, túneis, preview do comando
-  SSH e log; editor de perfis e de túneis com validação.
-- Bandeja do sistema (`KStatusNotifierItem`), notificações
-  (`KNotification`), instância única via `KDBusService`, fechar a janela
-  esconde na bandeja e "Sair" encerra todos os túneis.
-- CLI: `--connect <perfil>`, `--disconnect <perfil>`, `--minimized`.
-- Preferências via KConfig (`~/.config/kstmrc`) e autostart
+  `Error`), stderr captured in the log and automatic reconnection with
+  exponential backoff (1 s up to 60 s, with a per-profile limit).
+- Graceful shutdown with `SIGTERM` and `SIGKILL` after a timeout; on Linux,
+  child processes receive `PR_SET_PDEATHSIG` to avoid orphan processes.
+- **No password is stored.** Authentication uses keys, `ssh-agent`,
+  `~/.ssh/config` and, optionally, `ksshaskpass` via `SSH_ASKPASS`.
+- Versioned JSON profiles (`schema v1`) stored in
+  `~/.config/kstm-modern/profiles.json`, with atomic writes (`QSaveFile`) and
+  mode `0600`.
+- Import of legacy KSTM (`*.xml`/`*.gstm`) and gSTM
+  (`~/.config/gSTM/*.gstm`) configurations.
+- Main window with profile list, details, tunnels, SSH command preview and log;
+  profile and tunnel editors with validation.
+- System tray (`KStatusNotifierItem`), notifications (`KNotification`),
+  single-instance D-Bus activation (`KDBusService`), close-to-tray behavior and
+  **Quit** stops all tunnels.
+- CLI: `--connect <profile>`, `--disconnect <profile>`, `--minimized`.
+- Preferences via KConfig (`~/.config/kstmrc`) and autostart
   (`~/.config/autostart/<app-id>.desktop`).
-- Interface traduzida para português do Brasil (`pt_BR`).
-- Licença GPL-3.0-or-later, REUSE compliance e créditos aos autores
-  originais.
+- Interface translated into Brazilian Portuguese (`pt_BR`).
+- GPL-3.0-or-later license, REUSE compliance and credits to the original
+  authors.
 
-## Segurança
+## Security
 
-- O `ssh` é sempre iniciado por lista de argumentos (`QProcess`), sem shell e
-  sem interpolação de comandos.
-- Hosts, usuários, portas, nomes e destinos são validados antes de gerar o
-  comando; valores iniciados por `-` são rejeitados.
-- O padrão do OpenSSH para chaves de host é mantido. `StrictHostKeyChecking=accept-new`
-  é opt-in por perfil; chaves de host alteradas continuam sendo rejeitadas.
-- Sem `ksshaskpass` disponível (ou com a opção desligada no perfil), o comando
-  usa `BatchMode=yes`, evitando prompts interativos travados.
-- O arquivo de perfis não contém senhas nem chaves privadas; caminhos de
-  chaves são apenas referências para o OpenSSH.
-- A pipeline de segurança (`.github/workflows/security.yml`) executa:
-  - **CodeQL** com as consultas `security-extended`;
-  - **clang-tidy**, **cppcheck** e **flawfinder** para análise estática;
-  - **Trivy** para segredos, misconfigurações e vulnerabilidades no
-    repositório, e **Grype** para vulnerabilidades conhecidas nas dependências
-    de runtime (pacotes RPM);
-  - **Dependency Review** em pull requests e **Dependabot** para manter as
-    GitHub Actions atualizadas.
-  Os resultados SARIF são enviados ao GitHub code scanning.
-- Veja [`SECURITY.md`](SECURITY.md) para o modelo de ameaças e como relatar
-  vulnerabilidades.
+- `ssh` is always started with an argument list (`QProcess`), without a shell
+  or command interpolation.
+- Hosts, users, ports, names and destinations are validated before generating
+  the command; values starting with `-` are rejected.
+- OpenSSH's default host-key checking behavior is preserved.
+  `StrictHostKeyChecking=accept-new` is opt-in per profile; changed host keys
+  are still rejected.
+- When `ksshaskpass` is unavailable or disabled for the profile, the command
+  uses `BatchMode=yes` to avoid hanging interactive prompts.
+- The profile file contains no passwords or private keys; key paths are only
+  references for OpenSSH.
+- The security pipeline (`.github/workflows/security.yml`) runs:
+  - **CodeQL** with `security-extended` queries;
+  - **clang-tidy**, **cppcheck** and **flawfinder** for static analysis;
+  - **Trivy** for secrets, misconfigurations and repository vulnerabilities,
+    and **Grype** for known vulnerabilities in runtime dependencies (RPM
+    packages);
+  - **Dependency Review** on pull requests and **Dependabot** to keep GitHub
+    Actions up to date.
+  SARIF results are uploaded to GitHub code scanning.
+- See [`SECURITY.md`](SECURITY.md) for the threat model and how to report
+  vulnerabilities.
 
-## Requisitos e compilação
+## Requirements and build
 
-Requer **KDE Plasma 6.7.5 ou superior**, com Qt 6 Widgets, KDE Frameworks 6
+Requires **KDE Plasma 6.7.5 or newer**, with Qt 6 Widgets, KDE Frameworks 6
 (`KConfigCore`, `KCoreAddons`, `KDBusAddons`, `KI18n`, `KNotifications`,
-`KStatusNotifierItem`, `KWidgetsAddons`), OpenSSH client e D-Bus. Qualquer
-distribuição Linux que forneça essas bibliotecas pode compilar e executar o
-aplicativo.
+`KStatusNotifierItem`, `KWidgetsAddons`), the OpenSSH client and D-Bus. Any
+Linux distribution providing these libraries can build and run the
+application.
 
-Dependências de build: CMake 3.24+, Ninja, compilador C++20, Gettext, Qt 6
-Base, os módulos KDE Frameworks 6 listados acima e OpenSSH client. Para os
-testes de integração são necessários também `sshd` e `ssh-keygen`.
+Build dependencies: CMake 3.24+, Ninja, a C++20 compiler, Gettext, Qt 6 Base,
+the KDE Frameworks 6 modules listed above and the OpenSSH client. Integration
+tests additionally require `sshd` and `ssh-keygen`.
 
-Exemplo de instalação em sistemas baseados em Fedora (é o ambiente usado no
-container de CI; use os pacotes equivalentes da sua distribuição):
+Example installation on Fedora-based systems (used as the CI container
+environment; use the equivalent packages for your distribution):
 
 ```bash
 sudo dnf install cmake ninja-build gcc-c++ gettext \
@@ -92,7 +93,7 @@ sudo dnf install cmake ninja-build gcc-c++ gettext \
   desktop-file-utils appstream reuse clang-tools-extra
 ```
 
-Compilar e testar:
+Build and test:
 
 ```bash
 cmake --preset debug
@@ -100,55 +101,56 @@ cmake --build --preset debug
 ctest --preset debug
 ```
 
-Para executar:
+Run:
 
 ```bash
 ./build/debug/kstm
 ```
 
-O build de release usa `cmake --preset release` e `cmake --build --preset release`.
-O preset `sanitize` habilita AddressSanitizer e UndefinedBehaviorSanitizer.
+The release build uses `cmake --preset release` and
+`cmake --build --preset release`. The `sanitize` preset enables
+AddressSanitizer and UndefinedBehaviorSanitizer.
 
-## Uso
+## Usage
 
-### Interface gráfica
+### Graphical interface
 
-1. Crie um perfil em **Arquivo → Novo perfil...** ou importe um arquivo legado.
-2. Informe host, porta e usuário (deixe vazio para usar `~/.ssh/config`).
-3. Adicione túneis na aba **Túneis**; o tipo pode ser Local (`-L`), Remoto
-   (`-R`) ou SOCKS (`-D`).
-4. Conecte pelo botão da barra de ferramentas, pelo menu ou pela bandeja.
-5. Feche a janela para manter os túneis em execução na bandeja. Use
-   **Arquivo → Sair** para encerrar o aplicativo e todos os túneis.
+1. Create a profile from **File → New Profile...** or import a legacy file.
+2. Enter the host, port and user (leave blank to use `~/.ssh/config`).
+3. Add tunnels in the **Tunnels** tab; the type can be Local (`-L`), Remote
+   (`-R`) or SOCKS (`-D`).
+4. Connect from the toolbar button, the menu or the system tray.
+5. Close the window to keep tunnels running in the tray. Use
+   **File → Quit** to stop the application and all tunnels.
 
-### Linha de comando
+### Command line
 
 ```bash
-kstm                            # abre a janela
-kstm --minimized                # inicia oculto na bandeja
-kstm --connect "Servidor"       # conecta o perfil pelo nome
-kstm --disconnect "Servidor"    # desconecta o perfil pelo nome
-kstm --connect "Servidor" --minimized
+kstm                            # open the window
+kstm --minimized                # start hidden in the tray
+kstm --connect "Server"         # connect the profile by name
+kstm --disconnect "Server"      # disconnect the profile by name
+kstm --connect "Server" --minimized
 ```
 
-Se o Modern KSTM já estiver em execução, uma nova chamada é entregue à
-instância existente via D-Bus (`KDBusService::Unique`). O nome do perfil pode
-ser o nome exibido (sem diferenciar maiúsculas/minúsculas) ou o ID do perfil.
+If Modern KSTM is already running, a new invocation is forwarded to the
+existing instance over D-Bus (`KDBusService::Unique`). The profile name can be
+the display name (case-insensitive) or the profile ID.
 
-### Importação
+### Import
 
-- **Arquivo → Importar configuração legada...** aceita arquivos XML do KSTM e
-  arquivos `*.gstm` do gSTM.
-- **Arquivo → Importar pasta do gSTM...** importa todos os `*.gstm` de uma
-  pasta, com `~/.config/gSTM` como sugestão inicial.
+- **File → Import legacy configuration...** accepts KSTM XML files and gSTM
+  `*.gstm` files.
+- **File → Import gSTM folder...** imports every `*.gstm` file from a folder,
+  with `~/.config/gSTM` as the initial suggestion.
 
-Perfis importados com nome duplicado são renomeados automaticamente
-(`Nome (2)`, `Nome (3)`...) e recebem novos IDs. Túneis desabilitados são
-preservados como desabilitados, e o bind explícito do arquivo legado é mantido.
+Imported profiles with duplicate names are renamed automatically
+(`Name (2)`, `Name (3)`...) and receive new IDs. Disabled tunnels are preserved
+as disabled, and an explicit bind address from the legacy file is kept.
 
-## Formato dos perfis
+## Profile format
 
-Arquivo: `~/.config/kstm-modern/profiles.json` (permissão `0600`).
+File: `~/.config/kstm-modern/profiles.json` (mode `0600`).
 
 ```json
 {
@@ -156,7 +158,7 @@ Arquivo: `~/.config/kstm-modern/profiles.json` (permissão `0600`).
   "profiles": [
     {
       "id": "9d6f0a4c-0d5e-4f1f-9a7e-2f3d4c5b6a71",
-      "name": "Servidor de produção",
+      "name": "Production server",
       "host": "prod.example.com",
       "port": 22,
       "user": "alice",
@@ -169,7 +171,7 @@ Arquivo: `~/.config/kstm-modern/profiles.json` (permissão `0600`).
       "tunnels": [
         {
           "id": "fe4d3b2a-1111-4222-8333-944455556666",
-          "name": "PostgreSQL local",
+          "name": "Local PostgreSQL",
           "type": "local",
           "bindAddress": "127.0.0.1",
           "listenPort": 15432,
@@ -183,71 +185,70 @@ Arquivo: `~/.config/kstm-modern/profiles.json` (permissão `0600`).
 }
 ```
 
-Tipos de túnel: `local`, `remote` e `dynamic`. A documentação detalhada do
-esquema e do comando SSH gerado está em
+Tunnel types: `local`, `remote` and `dynamic`. Detailed documentation of the
+schema and generated SSH command is in
 [`docs/architecture.md`](docs/architecture.md).
 
-## Empacotamento
+## Packaging
 
-- **RPM:** `packaging/kstm-modern.spec`, spec de referência para sistemas
-  baseados em RPM (como Fedora). Gere o tarball de fontes localmente com
-  `git archive` e use `rpmbuild -ba packaging/kstm-modern.spec`; os assets de
-  release publicam apenas os binários empacotados.
-- **Flatpak:** `packaging/flatpak/io.github.kstm.Kstm.yaml`, para uso com
-  `flatpak-builder` e o runtime `org.kde.Platform//6.12`.
-- **App ID configurável:** o padrão é `io.github.kstm.Kstm`; pode ser
-  alterado em tempo de configuração com `-DKSTM_APP_ID=seu.id.App`. Os nomes do
-  desktop file, metainfo, ícone instalado, autostart e serviço D-Bus seguem
-  esse valor.
-- **Metadados:** desktop entry em `data/kstm.desktop.in`, AppStream em
-  `data/kstm.metainfo.xml.in` e ícone SVG em `icons/kstm.svg`.
+- **RPM:** `packaging/kstm-modern.spec`, a reference spec for RPM-based systems
+  (such as Fedora). Generate the source tarball locally with `git archive` and
+  run `rpmbuild -ba packaging/kstm-modern.spec`; release assets publish only
+  the packaged binaries.
+- **Flatpak:** `packaging/flatpak/io.github.kstm.Kstm.yaml`, for use with
+  `flatpak-builder` and the `org.kde.Platform//6.12` runtime.
+- **Configurable App ID:** the default is `io.github.kstm.Kstm`; it can be
+  changed at configure time with `-DKSTM_APP_ID=your.id.App`. The desktop file,
+  metainfo, installed icon, autostart file and D-Bus service names follow this
+  value.
+- **Metadata:** desktop entry in `data/kstm.desktop.in`, AppStream in
+  `data/kstm.metainfo.xml.in` and SVG icon in `icons/kstm.svg`.
 
-## Testes
+## Tests
 
-- `tests/unit/`: QTest para domínio/validação, command builder, armazenamento
-  JSON, importadores KSTM/gSTM, `ConnectionController` (processo e scheduler
-  falsos), `ProfileManager`, autostart e diálogos da UI.
-- `tests/integration/test_sshd_integration.cpp`: sobe um `sshd` local
-  temporário na porta 127.0.0.1 com chave descartável e valida túneis reais
-  `-L`, `-R` e `-D` (incluindo handshake SOCKS5), além do encerramento do
-  processo ao desconectar. Requer `sshd` e `ssh-keygen`; é habilitado com
-  `-DKSTM_BUILD_INTEGRATION_TESTS=ON` (ativo no preset `debug`).
-- CI no GitHub Actions em container `fedora:44` (usado apenas como ambiente de
-  build reproduzível, sem restringir a distribuição): build, testes unitários e
-  de integração, validação de desktop/AppStream, `clang-format`, `reuse lint` e
-  verificações de segurança.
-- Release publica somente o binário empacotado (`.tar.gz`), o RPM e o bundle
-  Flatpak.
+- `tests/unit/`: QTest suites for domain/validation, command builder, JSON
+  storage, KSTM/gSTM importers, `ConnectionController` (fake process and
+  scheduler), `ProfileManager`, autostart and UI dialogs.
+- `tests/integration/test_sshd_integration.cpp`: starts a temporary local
+  `sshd` on 127.0.0.1 with a disposable key and validates real `-L`, `-R` and
+  `-D` tunnels (including a SOCKS5 handshake), as well as process termination on
+  disconnect. Requires `sshd` and `ssh-keygen`; enabled with
+  `-DKSTM_BUILD_INTEGRATION_TESTS=ON` (enabled in the `debug` preset).
+- GitHub Actions CI runs in a `fedora:44` container (used only as a reproducible
+  build environment, without restricting the supported distributions): build,
+  unit and integration tests, desktop/AppStream validation, `clang-format`,
+  `reuse lint` and security checks.
+- Releases publish only the packaged binary (`.tar.gz`), the RPM and the
+  Flatpak bundle.
 
-## Estrutura do projeto
+## Project structure
 
 ```text
 src/
-  app/        entrada do aplicativo, CLI, autostart
-  config/     ProfileStore (JSON v1) e importadores legados
-  domain/     Profile, Tunnel, validação e estados
-  ssh/        command builder, processo, scheduler, controller e manager
-  ui/         janela principal, diálogos, bandeja e notificações
-data/         templates de desktop entry e AppStream
-icons/        ícone SVG
-po/           traduções (pt_BR)
-tests/        testes unitários e de integração com sshd
-packaging/    spec RPM e manifesto Flatpak
-scripts/      scripts auxiliares de build e varredura de segurança
-docs/         arquitetura e detalhes técnicos
+  app/        application entry point, CLI, autostart
+  config/     ProfileStore (JSON v1) and legacy importers
+  domain/     Profile, Tunnel, validation and states
+  ssh/        command builder, process, scheduler, controller and manager
+  ui/         main window, dialogs, tray and notifications
+data/         desktop entry and AppStream templates
+icons/        SVG icon
+po/           translations (pt_BR)
+tests/        unit tests and sshd integration tests
+packaging/    RPM spec and Flatpak manifest
+scripts/      build and security scan helper scripts
+docs/         architecture and technical details
 ```
 
-## Créditos e licença
+## Credits and license
 
-Modern KSTM é software livre licenciado sob **GPL-3.0-or-later**. Consulte
+Modern KSTM is free software licensed under **GPL-3.0-or-later**. See
 [`LICENSE`](LICENSE).
 
-Inspirado e baseado nas ideias dos projetos originais:
+Inspired by and based on the ideas of the original projects:
 
 - **KSTM** — Copyright (C) 2009 Adrià Julià i Juanola.
 - **gSTM (Gnome SSH Tunnel Manager)** — Mark Smulders, John Spray, Dallen
-  Wilson e colaboradores.
+  Wilson and contributors.
 
-Esta é uma implementação nova; nenhum código-fonte dos projetos legados foi
-copiado. Os créditos são mantidos no diálogo "Sobre" e nos documentos do
-projeto.
+This is a new implementation; no source code from the legacy projects was
+copied. Credits are kept in the About dialog and project documents.
