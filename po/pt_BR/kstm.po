@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: kstm-modern 1.0.0\n"
+"Project-Id-Version: kstm-modern 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/leandroluiz/modern-kstm/issues\n"
 "POT-Creation-Date: 2026-12-26 19:25+0000\n"
 "PO-Revision-Date: 2026-12-26 19:30+0000\n"

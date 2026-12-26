@@ -8,6 +8,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-26
+
+### Changed
+
+- Renamed the application and release title to Modern KSTM.
+- Translated the main documentation to English while keeping the Brazilian
+  Portuguese interface translation.
+
+### Fixed
+
+- Replaced the KConfig 6.33-only `syncNow()` call with the compatible `sync()`
+  API so the RPM also runs with KConfig 6.31.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

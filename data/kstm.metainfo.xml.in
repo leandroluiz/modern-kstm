@@ -46,6 +46,11 @@
     <name>Modern KSTM contributors</name>
   </developer>
   <releases>
+    <release version="1.0.1" date="2026-12-26">
+      <description>
+        <p>Compatibility fix for KConfig 6.31 and application rename to Modern KSTM.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-26">
       <description>
         <p>First stable release of Modern KSTM.</p>

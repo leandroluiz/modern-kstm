@@ -60,6 +60,16 @@ QIcon themeIcon(const QString& name, QStyle::StandardPixmap fallback, QWidget* w
     return QIcon::fromTheme(name, widget->style()->standardIcon(fallback));
 }
 
+// KConfig 6.33 introduced syncNow() and deprecated sync(). Keep using sync()
+// so binaries built against newer KConfig remain compatible with KConfig 6.31.
+void syncConfigGroup(KConfigGroup& group)
+{
+    QT_WARNING_PUSH
+    QT_WARNING_DISABLE_DEPRECATED
+    group.sync();
+    QT_WARNING_POP
+}
+
 } // namespace
 
 MainWindow::MainWindow(ProfileManager* manager, QWidget* parent)
@@ -793,7 +803,7 @@ void MainWindow::setCloseToTray(bool enabled)
     m_closeToTray = enabled;
     KConfigGroup general(KSharedConfig::openConfig(), QStringLiteral("General"));
     general.writeEntry(QStringLiteral("CloseToTray"), enabled);
-    general.syncNow();
+    syncConfigGroup(general);
 }
 
 void MainWindow::setShowNotifications(bool enabled)
@@ -801,7 +811,7 @@ void MainWindow::setShowNotifications(bool enabled)
     m_showNotifications = enabled;
     KConfigGroup general(KSharedConfig::openConfig(), QStringLiteral("General"));
     general.writeEntry(QStringLiteral("ShowNotifications"), enabled);
-    general.syncNow();
+    syncConfigGroup(general);
 }
 
 void MainWindow::setStartAtLogin(bool enabled)
@@ -838,7 +848,7 @@ void MainWindow::saveGeometrySettings()
 {
     KConfigGroup general(KSharedConfig::openConfig(), QStringLiteral("General"));
     general.writeEntry(QStringLiteral("Geometry"), saveGeometry());
-    general.syncNow();
+    syncConfigGroup(general);
 }
 
 void MainWindow::showError(const QString& title, const QString& message)

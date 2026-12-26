@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 Name:           kstm-modern
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        KDE SSH tunnel manager powered by OpenSSH
 
@@ -70,5 +70,8 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/io.github.kstm.K
 %{_datadir}/locale/*/LC_MESSAGES/kstm.mo
 
 %changelog
+* Sat Dec 26 2026 Modern KSTM contributors <kstm-modern@localhost> - 1.0.1-1
+- Fix runtime compatibility with KConfig 6.31.
+
 * Sat Dec 26 2026 Modern KSTM contributors <kstm-modern@localhost> - 1.0.0-1
 - Initial release.

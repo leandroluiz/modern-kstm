@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.24)
 
-project(kstm-modern VERSION 1.0.0 LANGUAGES CXX)
+project(kstm-modern VERSION 1.0.1 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CTest)
