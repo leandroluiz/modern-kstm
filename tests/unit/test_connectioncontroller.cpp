@@ -32,16 +32,17 @@ ConnectionOptions options(bool autoRestart = false, int maxRestarts = 3)
     return o;
 }
 
-struct Fixture {
+struct Fixture
+{
     FakeScheduler scheduler;
-    QList<FakeProcess *> processes;
+    QList<FakeProcess*> processes;
     ConnectionController::ProcessFactory factory = [this]() -> std::unique_ptr<SshProcess> {
         auto process = std::make_unique<FakeProcess>();
         processes.append(process.get());
         return process;
     };
 
-    FakeProcess *process(int index = -1) const
+    FakeProcess* process(int index = -1) const
     {
         if (processes.isEmpty()) {
             return nullptr;
@@ -56,7 +57,7 @@ class TestConnectionController : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void connectTransitionsThroughConnectingToConnected();
     void unexpectedExitWithoutRestartEntersErrorWithStderrSummary();
     void autoRestartUsesExponentialBackoffAndStopsAtLimit();
@@ -260,13 +261,14 @@ void TestConnectionController::stderrIsForwardedAndKeptInLog()
     f.process()->emitStderr(QStringLiteral("line two\n"));
 
     QCOMPARE(logSpy.size(), 2);
-    QCOMPARE(controller.log(), QStringList({QStringLiteral("line one\n"), QStringLiteral("line two\n")}));
+    QCOMPARE(controller.log(),
+             QStringList({QStringLiteral("line one\n"), QStringLiteral("line two\n")}));
 }
 
 void TestConnectionController::destructorStopsRunningProcess()
 {
     Fixture f;
-    FakeProcess *process = nullptr;
+    FakeProcess* process = nullptr;
     {
         ConnectionController controller(f.factory, &f.scheduler);
         QVERIFY(controller.start(dummyCommand(), options()));

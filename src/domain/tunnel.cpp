@@ -18,7 +18,7 @@ QString tunnelTypeToString(TunnelType type)
     return QStringLiteral("local");
 }
 
-std::optional<TunnelType> tunnelTypeFromString(const QString &value)
+std::optional<TunnelType> tunnelTypeFromString(const QString& value)
 {
     if (value == QStringLiteral("local")) {
         return TunnelType::Local;

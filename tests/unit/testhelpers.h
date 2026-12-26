@@ -16,23 +16,29 @@ namespace kstm::test {
 
 class FakeProcess : public SshProcess
 {
-public:
-    explicit FakeProcess(QObject *parent = nullptr)
-        : SshProcess(parent)
-    {
-    }
+  public:
+    explicit FakeProcess(QObject* parent = nullptr) : SshProcess(parent) {}
 
-    void start(const SshCommand &command) override
+    void start(const SshCommand& command) override
     {
         startCount++;
         lastCommand = command;
         running = true;
     }
 
-    void terminate() override { terminateCount++; }
-    void kill() override { killCount++; }
+    void terminate() override
+    {
+        terminateCount++;
+    }
+    void kill() override
+    {
+        killCount++;
+    }
 
-    bool isRunning() const override { return running; }
+    bool isRunning() const override
+    {
+        return running;
+    }
 
     void emitStarted()
     {
@@ -46,13 +52,16 @@ public:
         emit finished(exitCode, crashed);
     }
 
-    void emitFailedToStart(const QString &error)
+    void emitFailedToStart(const QString& error)
     {
         running = false;
         emit failedToStart(error);
     }
 
-    void emitStderr(const QString &text) { emit standardError(text); }
+    void emitStderr(const QString& text)
+    {
+        emit standardError(text);
+    }
 
     int startCount = 0;
     int terminateCount = 0;
@@ -63,11 +72,8 @@ public:
 
 class FakeScheduler : public Scheduler
 {
-public:
-    explicit FakeScheduler(QObject *parent = nullptr)
-        : Scheduler(parent)
-    {
-    }
+  public:
+    explicit FakeScheduler(QObject* parent = nullptr) : Scheduler(parent) {}
 
     int schedule(int delayMs, std::function<void()> callback) override
     {
@@ -76,9 +82,15 @@ public:
         return token;
     }
 
-    void cancel(int token) override { entries.remove(token); }
+    void cancel(int token) override
+    {
+        entries.remove(token);
+    }
 
-    int pendingCount() const { return static_cast<int>(entries.size()); }
+    int pendingCount() const
+    {
+        return static_cast<int>(entries.size());
+    }
 
     int lastDelay() const
     {
@@ -122,8 +134,9 @@ public:
         }
     }
 
-private:
-    struct Entry {
+  private:
+    struct Entry
+    {
         int delayMs;
         std::function<void()> callback;
     };

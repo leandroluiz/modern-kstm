@@ -10,7 +10,8 @@
 
 namespace kstm {
 
-struct Profile {
+struct Profile
+{
     QString id;
     QString name;
     QString host;
@@ -24,7 +25,7 @@ struct Profile {
     int maxRestarts = 3;
     QList<Tunnel> tunnels;
 
-    bool operator==(const Profile &other) const = default;
+    bool operator==(const Profile& other) const = default;
 };
 
 } // namespace kstm

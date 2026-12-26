@@ -12,20 +12,24 @@
 
 namespace kstm {
 
-struct ImportResult {
+struct ImportResult
+{
     QList<Profile> profiles;
     QStringList errors;
 
-    bool isOk() const { return errors.isEmpty(); }
+    bool isOk() const
+    {
+        return errors.isEmpty();
+    }
 };
 
 class LegacyImporter
 {
-public:
-    static ImportResult fromKstmXml(const QByteArray &data);
-    static ImportResult fromGstmXml(const QByteArray &data);
-    static ImportResult fromFile(const QString &path);
-    static ImportResult fromGstmDirectory(const QString &path);
+  public:
+    static ImportResult fromKstmXml(const QByteArray& data);
+    static ImportResult fromGstmXml(const QByteArray& data);
+    static ImportResult fromFile(const QString& path);
+    static ImportResult fromGstmDirectory(const QString& path);
 };
 
 } // namespace kstm

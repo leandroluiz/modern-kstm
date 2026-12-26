@@ -73,7 +73,7 @@ class TestImporters : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void importsKstmConnectionsAndTunnelTypes();
     void kstmAllowRemoteMapsOnlyLocalForwardsToWildcard();
     void rejectsInvalidKstmXml();
@@ -91,7 +91,7 @@ void TestImporters::importsKstmConnectionsAndTunnelTypes()
     QVERIFY2(result.errors.isEmpty(), qPrintable(result.errors.join(QLatin1Char('\n'))));
     QCOMPARE(result.profiles.size(), 2);
 
-    const Profile &web = result.profiles.at(0);
+    const Profile& web = result.profiles.at(0);
     QVERIFY(!web.id.isEmpty());
     QCOMPARE(web.name, QStringLiteral("Web"));
     QCOMPARE(web.host, QStringLiteral("example.com"));
@@ -99,7 +99,7 @@ void TestImporters::importsKstmConnectionsAndTunnelTypes()
     QCOMPARE(web.user, QStringLiteral("alice"));
     QCOMPARE(web.tunnels.size(), 3);
 
-    const Tunnel &http = web.tunnels.at(0);
+    const Tunnel& http = web.tunnels.at(0);
     QCOMPARE(http.name, QStringLiteral("HTTP"));
     QCOMPARE(http.type, TunnelType::Local);
     QCOMPARE(http.listenPort, 8080);
@@ -107,18 +107,18 @@ void TestImporters::importsKstmConnectionsAndTunnelTypes()
     QCOMPARE(http.remotePort, 80);
     QCOMPARE(http.bindAddress, QStringLiteral("0.0.0.0"));
 
-    const Tunnel &socks = web.tunnels.at(1);
+    const Tunnel& socks = web.tunnels.at(1);
     QCOMPARE(socks.type, TunnelType::Dynamic);
     QCOMPARE(socks.listenPort, 1080);
     QCOMPARE(socks.bindAddress, QStringLiteral("127.0.0.1"));
 
-    const Tunnel &db = web.tunnels.at(2);
+    const Tunnel& db = web.tunnels.at(2);
     QCOMPARE(db.type, TunnelType::Remote);
     QCOMPARE(db.listenPort, 15432);
     QCOMPARE(db.remoteHost, QStringLiteral("db.internal"));
     QCOMPARE(db.remotePort, 5432);
 
-    const Profile &alias = result.profiles.at(1);
+    const Profile& alias = result.profiles.at(1);
     QCOMPARE(alias.name, QStringLiteral("Alias only"));
     QCOMPARE(alias.host, QStringLiteral("my-alias"));
     QCOMPARE(alias.tunnels.first().bindAddress, QStringLiteral("127.0.0.1"));
@@ -144,7 +144,7 @@ void TestImporters::importsGstmTunnel()
     const ImportResult result = LegacyImporter::fromGstmXml(gstmXml);
     QVERIFY2(result.errors.isEmpty(), qPrintable(result.errors.join(QLatin1Char('\n'))));
     QCOMPARE(result.profiles.size(), 1);
-    const Profile &p = result.profiles.first();
+    const Profile& p = result.profiles.first();
     QCOMPARE(p.name, QStringLiteral("Database"));
     QCOMPARE(p.host, QStringLiteral("bastion.example.com"));
     QCOMPARE(p.port, 2200);
@@ -169,7 +169,7 @@ void TestImporters::importsGstmPresetAsSshConfigAlias()
 {
     const ImportResult result = LegacyImporter::fromGstmXml(gstmPresetXml);
     QVERIFY2(result.errors.isEmpty(), qPrintable(result.errors.join(QLatin1Char('\n'))));
-    const Profile &p = result.profiles.first();
+    const Profile& p = result.profiles.first();
     QCOMPARE(p.host, QStringLiteral("work-alias"));
     QCOMPARE(p.port, 0);
     QVERIFY(p.user.isEmpty());
@@ -187,7 +187,7 @@ void TestImporters::gstmDefaultsWhenOptionalFieldsAreMissing()
     const ImportResult result = LegacyImporter::fromGstmXml(xml);
     QVERIFY(result.errors.isEmpty());
     QCOMPARE(result.profiles.size(), 1);
-    const Profile &p = result.profiles.first();
+    const Profile& p = result.profiles.first();
     QCOMPARE(p.port, 22);
     QCOMPARE(p.maxRestarts, 3);
     QCOMPARE(p.autoConnect, false);

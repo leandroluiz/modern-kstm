@@ -10,25 +10,32 @@
 
 namespace kstm {
 
-struct LoadResult {
+struct LoadResult
+{
     QList<Profile> profiles;
     QString error;
 
-    bool isOk() const { return error.isEmpty(); }
+    bool isOk() const
+    {
+        return error.isEmpty();
+    }
 };
 
 class ProfileStore
 {
-public:
+  public:
     explicit ProfileStore(QString filePath);
 
     static QString defaultFilePath();
 
-    const QString &filePath() const { return m_filePath; }
+    const QString& filePath() const
+    {
+        return m_filePath;
+    }
     LoadResult load() const;
-    bool save(const QList<Profile> &profiles, QString *error = nullptr) const;
+    bool save(const QList<Profile>& profiles, QString* error = nullptr) const;
 
-private:
+  private:
     QString m_filePath;
 };
 

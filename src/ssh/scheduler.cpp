@@ -5,21 +5,15 @@
 
 namespace kstm {
 
-Scheduler::Scheduler(QObject *parent)
-    : QObject(parent)
-{
-}
+Scheduler::Scheduler(QObject* parent) : QObject(parent) {}
 
 Scheduler::~Scheduler() = default;
 
-QtScheduler::QtScheduler(QObject *parent)
-    : Scheduler(parent)
-{
-}
+QtScheduler::QtScheduler(QObject* parent) : Scheduler(parent) {}
 
 QtScheduler::~QtScheduler()
 {
-    for (QTimer *timer : std::as_const(m_timers)) {
+    for (QTimer* timer : std::as_const(m_timers)) {
         timer->stop();
         delete timer;
     }
@@ -29,11 +23,11 @@ QtScheduler::~QtScheduler()
 int QtScheduler::schedule(int delayMs, std::function<void()> callback)
 {
     const int token = m_nextToken++;
-    auto *timer = new QTimer(this);
+    auto* timer = new QTimer(this);
     timer->setSingleShot(true);
     m_timers.insert(token, timer);
     connect(timer, &QTimer::timeout, this, [this, token, callback = std::move(callback)]() mutable {
-        if (QTimer *expired = m_timers.take(token)) {
+        if (QTimer* expired = m_timers.take(token)) {
             expired->deleteLater();
         }
         if (callback) {
@@ -46,7 +40,7 @@ int QtScheduler::schedule(int delayMs, std::function<void()> callback)
 
 void QtScheduler::cancel(int token)
 {
-    if (QTimer *timer = m_timers.take(token)) {
+    if (QTimer* timer = m_timers.take(token)) {
         timer->stop();
         timer->deleteLater();
     }

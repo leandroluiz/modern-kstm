@@ -15,7 +15,8 @@
 
 namespace kstm {
 
-struct ConnectionOptions {
+struct ConnectionOptions
+{
     bool autoRestart = false;
     int maxRestarts = 3;
     int baseRestartDelayMs = 1000;
@@ -26,26 +27,35 @@ struct ConnectionOptions {
 class ConnectionController : public QObject
 {
     Q_OBJECT
-public:
+  public:
     using ProcessFactory = std::function<std::unique_ptr<SshProcess>()>;
 
-    ConnectionController(ProcessFactory factory, Scheduler *scheduler, QObject *parent = nullptr);
+    ConnectionController(ProcessFactory factory, Scheduler* scheduler, QObject* parent = nullptr);
     ~ConnectionController() override;
 
-    bool start(const SshCommand &command, const ConnectionOptions &options = {});
+    bool start(const SshCommand& command, const ConnectionOptions& options = {});
     void disconnect();
 
-    ConnectionState state() const { return m_state; }
+    ConnectionState state() const
+    {
+        return m_state;
+    }
     bool isActive() const;
-    QStringList log() const { return m_log; }
-    QString lastError() const { return m_lastError; }
+    QStringList log() const
+    {
+        return m_log;
+    }
+    QString lastError() const
+    {
+        return m_lastError;
+    }
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void stateChanged(kstm::ConnectionState state);
-    void logReceived(const QString &text);
-    void failure(const QString &message);
+    void logReceived(const QString& text);
+    void failure(const QString& message);
 
-private:
+  private:
     void launch();
     void cleanupProcessLater();
     void cancelTokens();
@@ -53,7 +63,7 @@ private:
     QString failureSummary(int exitCode) const;
 
     ProcessFactory m_factory;
-    Scheduler *m_scheduler;
+    Scheduler* m_scheduler;
     std::unique_ptr<SshProcess> m_process;
     SshCommand m_command;
     ConnectionOptions m_options;

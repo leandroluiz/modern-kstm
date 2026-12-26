@@ -11,7 +11,8 @@
 
 namespace kstm {
 
-struct SshCommand {
+struct SshCommand
+{
     QString program = QStringLiteral("ssh");
     QStringList arguments;
     QMap<QString, QString> environment;
@@ -19,8 +20,8 @@ struct SshCommand {
     QString displayString() const;
 };
 
-SshCommand buildSshCommand(const Profile &profile, const QString &askpassPath = QString());
-QString shellQuote(const QString &value);
-QString formatForwardHost(const QString &host);
+SshCommand buildSshCommand(const Profile& profile, const QString& askpassPath = QString());
+QString shellQuote(const QString& value);
+QString formatForwardHost(const QString& host);
 
 } // namespace kstm

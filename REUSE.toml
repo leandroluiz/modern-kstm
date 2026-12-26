@@ -14,9 +14,11 @@ path = [
   "SECURITY.md",
   "CHANGELOG.md",
   "LICENSE",
-  "po/*.po",
-  "po/*.pot",
+  "CMakePresets.json",
+  "po/**",
   "icons/*.svg",
+  "data/*.in",
+  "docs/**",
   "packaging/**",
   ".github/**",
 ]

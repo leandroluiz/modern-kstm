@@ -11,7 +11,7 @@ namespace kstm {
 
 namespace {
 
-bool hasWhitespaceOrControl(const QString &value)
+bool hasWhitespaceOrControl(const QString& value)
 {
     for (const QChar ch : value) {
         if (ch.isSpace() || ch.category() == QChar::Other_Control) {
@@ -21,7 +21,7 @@ bool hasWhitespaceOrControl(const QString &value)
     return false;
 }
 
-bool isValidHostToken(const QString &value, bool allowAt)
+bool isValidHostToken(const QString& value, bool allowAt)
 {
     if (value.isEmpty() || value.startsWith(QLatin1Char('-')) || hasWhitespaceOrControl(value)) {
         return false;
@@ -32,7 +32,7 @@ bool isValidHostToken(const QString &value, bool allowAt)
     return true;
 }
 
-bool isValidBindAddress(const QString &value)
+bool isValidBindAddress(const QString& value)
 {
     if (value.isEmpty() || hasWhitespaceOrControl(value) || value.contains(QLatin1Char('/'))) {
         return false;
@@ -49,7 +49,7 @@ bool isValidBindAddress(const QString &value)
     return hostname.match(value).hasMatch();
 }
 
-bool isLoopbackBindAddress(const QString &value)
+bool isLoopbackBindAddress(const QString& value)
 {
     if (value == QStringLiteral("localhost")) {
         return true;
@@ -61,7 +61,7 @@ bool isLoopbackBindAddress(const QString &value)
     return false;
 }
 
-QString tunnelPrefix(const Tunnel &tunnel)
+QString tunnelPrefix(const Tunnel& tunnel)
 {
     const QString name = tunnel.name.trimmed();
     if (name.isEmpty()) {
@@ -77,7 +77,7 @@ bool needsRemoteDestination(TunnelType type)
 
 } // namespace
 
-ValidationResult validateTunnel(const Tunnel &tunnel)
+ValidationResult validateTunnel(const Tunnel& tunnel)
 {
     ValidationResult result;
     const QString prefix = tunnelPrefix(tunnel);
@@ -93,30 +93,29 @@ ValidationResult validateTunnel(const Tunnel &tunnel)
     if (tunnel.bindAddress.trimmed().isEmpty()) {
         result.errors.append(prefix + QStringLiteral("bind address is required."));
     } else if (!isValidBindAddress(tunnel.bindAddress.trimmed())) {
-        result.errors.append(
-            prefix + QStringLiteral("bind address is not a valid IP address or hostname."));
+        result.errors.append(prefix +
+                             QStringLiteral("bind address is not a valid IP address or hostname."));
     }
 
     if (needsRemoteDestination(tunnel.type)) {
         if (!isValidHostToken(tunnel.remoteHost.trimmed(), false)) {
-            result.errors.append(prefix
-                                 + QStringLiteral("destination host must be a valid hostname or IP "
-                                                  "address without whitespace or user@."));
+            result.errors.append(prefix +
+                                 QStringLiteral("destination host must be a valid hostname or IP "
+                                                "address without whitespace or user@."));
         }
         if (tunnel.remotePort < 1 || tunnel.remotePort > 65535) {
-            result.errors.append(
-                prefix + QStringLiteral("destination port must be between 1 and 65535."));
+            result.errors.append(prefix +
+                                 QStringLiteral("destination port must be between 1 and 65535."));
         }
     }
 
-    const bool bindValid = !tunnel.bindAddress.trimmed().isEmpty()
-        && isValidBindAddress(tunnel.bindAddress.trimmed());
+    const bool bindValid =
+        !tunnel.bindAddress.trimmed().isEmpty() && isValidBindAddress(tunnel.bindAddress.trimmed());
     if (bindValid) {
         if (!isLoopbackBindAddress(tunnel.bindAddress.trimmed())) {
             result.warnings.append(
-                prefix
-                + QStringLiteral("listening on %1 may expose the tunnel to other machines.")
-                      .arg(tunnel.bindAddress.trimmed()));
+                prefix + QStringLiteral("listening on %1 may expose the tunnel to other machines.")
+                             .arg(tunnel.bindAddress.trimmed()));
         }
         if (tunnel.listenPort > 0 && tunnel.listenPort < 1024) {
             result.warnings.append(
@@ -127,7 +126,7 @@ ValidationResult validateTunnel(const Tunnel &tunnel)
     return result;
 }
 
-ValidationResult validateProfile(const Profile &profile)
+ValidationResult validateProfile(const Profile& profile)
 {
     ValidationResult result;
     if (profile.name.trimmed().isEmpty()) {
@@ -145,8 +144,8 @@ ValidationResult validateProfile(const Profile &profile)
 
     if (!profile.user.isEmpty()) {
         const QString user = profile.user.trimmed();
-        if (user.startsWith(QLatin1Char('-')) || hasWhitespaceOrControl(user)
-            || user.contains(QLatin1Char('@'))) {
+        if (user.startsWith(QLatin1Char('-')) || hasWhitespaceOrControl(user) ||
+            user.contains(QLatin1Char('@'))) {
             result.errors.append(
                 QStringLiteral("User must not contain whitespace, @, control characters, or start "
                                "with '-'."));
@@ -162,8 +161,8 @@ ValidationResult validateProfile(const Profile &profile)
         result.errors.append(QStringLiteral("Max restarts must be between 0 and 100."));
     }
 
-    if (profile.identityFile.contains(QLatin1Char('\n'))
-        || profile.identityFile.contains(QLatin1Char('\r'))) {
+    if (profile.identityFile.contains(QLatin1Char('\n')) ||
+        profile.identityFile.contains(QLatin1Char('\r'))) {
         result.errors.append(QStringLiteral("Identity file must not contain line breaks."));
     }
 
@@ -171,13 +170,13 @@ ValidationResult validateProfile(const Profile &profile)
     QHash<QString, QString> remoteEndpoints;
     int enabledCount = 0;
 
-    for (const Tunnel &tunnel : profile.tunnels) {
+    for (const Tunnel& tunnel : profile.tunnels) {
         const ValidationResult tunnelResult = validateTunnel(tunnel);
         const QString prefix = tunnelPrefix(tunnel);
-        for (const QString &error : tunnelResult.errors) {
+        for (const QString& error : tunnelResult.errors) {
             result.errors.append(prefix + error.mid(prefix.size()));
         }
-        for (const QString &warning : tunnelResult.warnings) {
+        for (const QString& warning : tunnelResult.warnings) {
             result.warnings.append(prefix + warning.mid(prefix.size()));
         }
 
@@ -190,13 +189,13 @@ ValidationResult validateProfile(const Profile &profile)
                                      .arg(tunnel.bindAddress.trimmed().toLower())
                                      .arg(tunnel.listenPort);
         const bool isRemote = tunnel.type == TunnelType::Remote;
-        auto &registry = isRemote ? remoteEndpoints : localEndpoints;
+        auto& registry = isRemote ? remoteEndpoints : localEndpoints;
         const auto existing = registry.constFind(endpoint);
         if (existing != registry.cend()) {
-            result.errors.append(prefix
-                                 + QStringLiteral("listen endpoint %1 is already used by tunnel "
-                                                  "\"%2\".")
-                                       .arg(endpoint, existing.value()));
+            result.errors.append(prefix +
+                                 QStringLiteral("listen endpoint %1 is already used by tunnel "
+                                                "\"%2\".")
+                                     .arg(endpoint, existing.value()));
         } else {
             registry.insert(endpoint, tunnel.name.trimmed());
         }

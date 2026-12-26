@@ -5,10 +5,7 @@
 
 namespace kstm {
 
-SshProcess::SshProcess(QObject *parent)
-    : QObject(parent)
-{
-}
+SshProcess::SshProcess(QObject* parent) : QObject(parent) {}
 
 SshProcess::~SshProcess() = default;
 

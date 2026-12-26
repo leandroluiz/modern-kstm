@@ -3,11 +3,12 @@
 
 #include "ssh/commandbuilder.h"
 
+#include <QDir>
 #include <QRegularExpression>
 
 namespace kstm {
 
-QString shellQuote(const QString &value)
+QString shellQuote(const QString& value)
 {
     static const QRegularExpression safe(QStringLiteral("^[A-Za-z0-9_@%+=:,./-]+$"));
     if (!value.isEmpty() && safe.match(value).hasMatch()) {
@@ -18,7 +19,7 @@ QString shellQuote(const QString &value)
     return QLatin1Char('\'') + escaped + QLatin1Char('\'');
 }
 
-QString formatForwardHost(const QString &host)
+QString formatForwardHost(const QString& host)
 {
     if (host.contains(QLatin1Char(':')) && !host.startsWith(QLatin1Char('['))) {
         return QLatin1Char('[') + host + QLatin1Char(']');
@@ -26,12 +27,28 @@ QString formatForwardHost(const QString &host)
     return host;
 }
 
-SshCommand buildSshCommand(const Profile &profile, const QString &askpassPath)
+namespace {
+
+QString expandTilde(const QString& path)
+{
+    const QString trimmed = path.trimmed();
+    if (trimmed == QStringLiteral("~")) {
+        return QDir::homePath();
+    }
+    if (trimmed.startsWith(QStringLiteral("~/"))) {
+        return QDir::home().filePath(trimmed.mid(2));
+    }
+    return trimmed;
+}
+
+} // namespace
+
+SshCommand buildSshCommand(const Profile& profile, const QString& askpassPath)
 {
     SshCommand command;
     command.program = QStringLiteral("ssh");
 
-    QStringList &args = command.arguments;
+    QStringList& args = command.arguments;
     args << QStringLiteral("-N") << QStringLiteral("-T");
     args << QStringLiteral("-o") << QStringLiteral("ExitOnForwardFailure=yes");
     args << QStringLiteral("-o") << QStringLiteral("ConnectTimeout=10");
@@ -58,10 +75,10 @@ SshCommand buildSshCommand(const Profile &profile, const QString &askpassPath)
         args << QStringLiteral("-l") << profile.user.trimmed();
     }
     if (!profile.identityFile.trimmed().isEmpty()) {
-        args << QStringLiteral("-i") << profile.identityFile.trimmed();
+        args << QStringLiteral("-i") << expandTilde(profile.identityFile);
     }
 
-    for (const Tunnel &tunnel : profile.tunnels) {
+    for (const Tunnel& tunnel : profile.tunnels) {
         if (!tunnel.enabled) {
             continue;
         }
@@ -69,8 +86,8 @@ SshCommand buildSshCommand(const Profile &profile, const QString &askpassPath)
         switch (tunnel.type) {
         case TunnelType::Local:
         case TunnelType::Remote: {
-            const QString option = tunnel.type == TunnelType::Local ? QStringLiteral("-L")
-                                                                    : QStringLiteral("-R");
+            const QString option =
+                tunnel.type == TunnelType::Local ? QStringLiteral("-L") : QStringLiteral("-R");
             const QString specification = QStringLiteral("%1:%2:%3:%4")
                                               .arg(bind)
                                               .arg(tunnel.listenPort)
@@ -98,7 +115,7 @@ QString SshCommand::displayString() const
         parts << shellQuote(it.key()) + QLatin1Char('=') + shellQuote(it.value());
     }
     parts << shellQuote(program);
-    for (const QString &argument : arguments) {
+    for (const QString& argument : arguments) {
         parts << shellQuote(argument);
     }
     return parts.join(QLatin1Char(' '));

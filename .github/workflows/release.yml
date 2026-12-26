@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  source-release:
+    name: Build source archive and release
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:44
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: dnf install -y --setopt=install_weak_deps=False git tar gzip rpm-build
+
+      - name: Create release tarball
+        run: |
+          set -eux
+          VERSION="${GITHUB_REF_NAME#v}"
+          git archive --format=tar.gz \
+            --prefix="kstm-modern-${VERSION}/" \
+            -o "kstm-modern-${VERSION}.tar.gz" \
+            HEAD
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kstm-modern-*.tar.gz
+          generate_release_notes: true

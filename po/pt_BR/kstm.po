@@ -1,0 +1,531 @@
+# Brazilian Portuguese translation for KSTM Modern.
+# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kstm-modern 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kstm-modern/kstm-modern/issues\n"
+"POT-Creation-Date: 2026-12-26 19:25+0000\n"
+"PO-Revision-Date: 2026-12-26 19:30+0000\n"
+"Last-Translator: KSTM Modern contributors\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/app/main.cpp:28
+msgid "Connect a profile by name on startup."
+msgstr "Conectar um perfil pelo nome ao iniciar."
+
+#: src/app/main.cpp:31
+msgid "Disconnect a profile by name on startup."
+msgstr "Desconectar um perfil pelo nome ao iniciar."
+
+#: src/app/main.cpp:34
+msgid "Start minimized in the system tray."
+msgstr "Iniciar minimizado na bandeja do sistema."
+
+#: src/app/main.cpp:51 src/ui/mainwindow.cpp:70 src/ui/mainwindow.cpp:343
+#: src/ui/mainwindow.cpp:344 src/ui/mainwindow.cpp:528
+msgid "KSTM Modern"
+msgstr "KSTM Modern"
+
+#: src/app/main.cpp:52 src/app/main.cpp:65
+msgid "KDE SSH tunnel manager"
+msgstr "Gerenciador de túneis SSH para KDE"
+
+#: src/app/main.cpp:53
+msgid "Copyright 2026 KSTM Modern contributors"
+msgstr "Copyright 2026 KSTM Modern contributors"
+
+#: src/app/main.cpp:57
+msgid "KSTM Modern contributors"
+msgstr "Colaboradores do KSTM Modern"
+
+#: src/app/main.cpp:57
+msgid "Developers"
+msgstr "Desenvolvedores"
+
+#: src/app/main.cpp:58
+msgid "Adrià Julià i Juanola"
+msgstr ""
+
+#: src/app/main.cpp:58
+msgid "Original KSTM author"
+msgstr "Autor original do KSTM"
+
+#: src/app/main.cpp:59
+msgid "Mark Smulders"
+msgstr ""
+
+#: src/app/main.cpp:59
+msgid "Original gSTM author"
+msgstr "Autor original do gSTM"
+
+#: src/app/main.cpp:60
+msgid "gSTM contributors"
+msgstr "Colaboradores do gSTM"
+
+#: src/app/main.cpp:60
+msgid "Feature inspiration"
+msgstr "Inspiração de recursos"
+
+#: src/app/main.cpp:84
+msgid "Could not load profiles"
+msgstr "Não foi possível carregar os perfis"
+
+#: src/app/main.cpp:85
+msgid ""
+"The profiles file could not be loaded:\n"
+"%1"
+msgstr ""
+"Não foi possível carregar o arquivo de perfis:\n"
+"%1"
+
+#: src/ui/stateutils.cpp:17 src/ui/stateutils.cpp:29
+msgid "Disconnected"
+msgstr "Desconectado"
+
+#: src/ui/stateutils.cpp:19
+msgid "Connecting..."
+msgstr "Conectando..."
+
+#: src/ui/stateutils.cpp:21
+msgid "Connected"
+msgstr "Conectado"
+
+#: src/ui/stateutils.cpp:23
+msgid "Reconnecting..."
+msgstr "Reconectando..."
+
+#: src/ui/stateutils.cpp:25 src/ui/mainwindow.cpp:468
+msgid "Stopping..."
+msgstr "Parando..."
+
+#: src/ui/stateutils.cpp:27
+msgid "Error"
+msgstr "Erro"
+
+#: src/ui/stateutils.cpp:68
+msgid "Local (-L)"
+msgstr "Local (-L)"
+
+#: src/ui/stateutils.cpp:70
+msgid "Remote (-R)"
+msgstr "Remoto (-R)"
+
+#: src/ui/stateutils.cpp:72
+msgid "SOCKS (-D)"
+msgstr "SOCKS (-D)"
+
+#: src/ui/tunneldialog.cpp:26
+msgid "Tunnel"
+msgstr "Túnel"
+
+#: src/ui/tunneldialog.cpp:35
+msgid "e.g. Web server"
+msgstr "ex.: Servidor web"
+
+#: src/ui/tunneldialog.cpp:36 src/ui/profiledialog.cpp:60
+msgid "Name:"
+msgstr "Nome:"
+
+#: src/ui/tunneldialog.cpp:46
+msgid "Type:"
+msgstr "Tipo:"
+
+#: src/ui/tunneldialog.cpp:60
+msgid "Address where the tunnel listens. 127.0.0.1 keeps it local to this computer."
+msgstr "Endereço onde o túnel escuta. 127.0.0.1 mantém o túnel restrito a este computador."
+
+#: src/ui/tunneldialog.cpp:61
+msgid "Listen address:"
+msgstr "Endereço de escuta:"
+
+#: src/ui/tunneldialog.cpp:67
+msgid "Listen port:"
+msgstr "Porta de escuta:"
+
+#: src/ui/tunneldialog.cpp:72
+msgid "Destination host:"
+msgstr "Host de destino:"
+
+#: src/ui/tunneldialog.cpp:78
+msgid "Destination port:"
+msgstr "Porta de destino:"
+
+#: src/ui/tunneldialog.cpp:80
+msgid "Enable this tunnel"
+msgstr "Habilitar este túnel"
+
+#: src/ui/tunneldialog.cpp:145
+msgid "Forwards a port on this computer through the SSH server to a destination reachable from the server."
+msgstr "Encaminha uma porta deste computador, através do servidor SSH, para um destino acessível pelo servidor."
+
+#: src/ui/tunneldialog.cpp:150
+msgid "Forwards a port on the SSH server to a destination reachable from this computer."
+msgstr "Encaminha uma porta do servidor SSH para um destino acessível a partir deste computador."
+
+#: src/ui/tunneldialog.cpp:155
+msgid "Starts a local SOCKS5 proxy on the listen address. No destination host is needed."
+msgstr "Inicia um proxy SOCKS5 local no endereço de escuta. Não é necessário informar um host de destino."
+
+#: src/ui/tunneldialog.cpp:165
+msgid "Invalid tunnel"
+msgstr "Túnel inválido"
+
+#: src/ui/profiledialog.cpp:36
+msgid "Profile"
+msgstr "Perfil"
+
+#: src/ui/profiledialog.cpp:59
+msgid "e.g. Production server"
+msgstr "ex.: Servidor de produção"
+
+#: src/ui/profiledialog.cpp:64
+msgid "hostname, IP address or ~/.ssh/config alias"
+msgstr "nome de host, endereço IP ou alias de ~/.ssh/config"
+
+#: src/ui/profiledialog.cpp:65
+msgid "Host:"
+msgstr "Host:"
+
+#: src/ui/profiledialog.cpp:70
+msgid "SSH default"
+msgstr "Padrão do SSH"
+
+#: src/ui/profiledialog.cpp:72
+msgid "Leave at SSH default to use the port from ~/.ssh/config."
+msgstr "Deixe no padrão do SSH para usar a porta de ~/.ssh/config."
+
+#: src/ui/profiledialog.cpp:73
+msgid "Port:"
+msgstr "Porta:"
+
+#: src/ui/profiledialog.cpp:77
+msgid "optional; empty uses your SSH configuration"
+msgstr "opcional; vazio usa sua configuração SSH"
+
+#: src/ui/profiledialog.cpp:78
+msgid "User:"
+msgstr "Usuário:"
+
+#: src/ui/profiledialog.cpp:82
+msgid "Empty user, port and identity fields let OpenSSH use ~/.ssh/config. KSTM Modern does not store passwords or private keys."
+msgstr "Campos de usuário, porta e identidade vazios permitem que o OpenSSH use ~/.ssh/config. O KSTM Modern não armazena senhas nem chaves privadas."
+
+#: src/ui/profiledialog.cpp:88
+msgid "Connection"
+msgstr "Conexão"
+
+#: src/ui/profiledialog.cpp:97 src/ui/mainwindow.cpp:298
+msgid "Name"
+msgstr "Nome"
+
+#: src/ui/profiledialog.cpp:97 src/ui/mainwindow.cpp:298
+msgid "Type"
+msgstr "Tipo"
+
+#: src/ui/profiledialog.cpp:97 src/ui/mainwindow.cpp:298
+msgid "Listen"
+msgstr "Escuta"
+
+#: src/ui/profiledialog.cpp:97 src/ui/mainwindow.cpp:298
+msgid "Destination"
+msgstr "Destino"
+
+#: src/ui/profiledialog.cpp:97 src/ui/mainwindow.cpp:426
+msgid "Enabled"
+msgstr "Habilitado"
+
+#: src/ui/profiledialog.cpp:110
+msgid "Add..."
+msgstr "Adicionar..."
+
+#: src/ui/profiledialog.cpp:112
+msgid "Edit..."
+msgstr "Editar..."
+
+#: src/ui/profiledialog.cpp:114
+msgid "Remove"
+msgstr "Remover"
+
+#: src/ui/profiledialog.cpp:121
+msgid "Tunnels"
+msgstr "Túneis"
+
+#: src/ui/profiledialog.cpp:145
+msgid "optional; e.g. ~/.ssh/id_ed25519"
+msgstr "opcional; ex.: ~/.ssh/id_ed25519"
+
+#: src/ui/profiledialog.cpp:146
+msgid "Browse..."
+msgstr "Procurar..."
+
+#: src/ui/profiledialog.cpp:149
+msgid "Identity file:"
+msgstr "Arquivo de identidade:"
+
+#: src/ui/profiledialog.cpp:152
+msgid "Select identity file"
+msgstr "Selecionar arquivo de identidade"
+
+#: src/ui/profiledialog.cpp:152
+msgid "All files (*)"
+msgstr "Todos os arquivos (*)"
+
+#: src/ui/profiledialog.cpp:158
+msgid "Use ksshaskpass for password prompts"
+msgstr "Usar ksshaskpass para solicitações de senha"
+
+#: src/ui/profiledialog.cpp:162
+msgid "If ksshaskpass is installed, OpenSSH can show a KDE password dialog. No password is stored by KSTM."
+msgstr "Se o ksshaskpass estiver instalado, o OpenSSH pode exibir um diálogo de senha do KDE. Nenhuma senha é armazenada pelo KSTM."
+
+#: src/ui/profiledialog.cpp:167
+msgid "Accept new host keys automatically (accept-new)"
+msgstr "Aceitar automaticamente novas chaves de host (accept-new)"
+
+#: src/ui/profiledialog.cpp:170
+msgid "Trust a host key on first use. Changed host keys are always rejected."
+msgstr "Confia na chave de host no primeiro uso. Chaves de host alteradas são sempre rejeitadas."
+
+#: src/ui/profiledialog.cpp:173
+msgid "Connect automatically when KSTM starts"
+msgstr "Conectar automaticamente quando o KSTM iniciar"
+
+#: src/ui/profiledialog.cpp:177
+msgid "Reconnect automatically after an unexpected exit"
+msgstr "Reconectar automaticamente após uma saída inesperada"
+
+#: src/ui/profiledialog.cpp:186
+msgid "Maximum restart attempts:"
+msgstr "Máximo de tentativas de reconexão:"
+
+#: src/ui/profiledialog.cpp:190
+msgid "Advanced"
+msgstr "Avançado"
+
+#: src/ui/profiledialog.cpp:262
+msgid "Warnings"
+msgstr "Avisos"
+
+#: src/ui/profiledialog.cpp:264
+msgid "Do you want to continue?"
+msgstr "Deseja continuar?"
+
+#: src/ui/profiledialog.cpp:284 src/ui/mainwindow.cpp:419
+msgid "SOCKS proxy"
+msgstr "Proxy SOCKS"
+
+#: src/ui/profiledialog.cpp:289
+msgid "Yes"
+msgstr "Sim"
+
+#: src/ui/profiledialog.cpp:289
+msgid "No"
+msgstr "Não"
+
+#: src/ui/profiledialog.cpp:315
+msgid "Tunnel %1"
+msgstr "Túnel %1"
+
+#: src/ui/mainwindow.cpp:55
+msgid "SSH target: %1"
+msgstr "Destino SSH: %1"
+
+#: src/ui/mainwindow.cpp:110 src/ui/mainwindow.cpp:248
+msgid "New Profile..."
+msgstr "Novo perfil..."
+
+#: src/ui/mainwindow.cpp:116
+msgid "Edit Profile..."
+msgstr "Editar perfil..."
+
+#: src/ui/mainwindow.cpp:122
+msgid "Delete Profile"
+msgstr "Excluir perfil"
+
+#: src/ui/mainwindow.cpp:128 src/ui/mainwindow.cpp:463
+#: src/ui/mainwindow.cpp:476
+msgid "Connect"
+msgstr "Conectar"
+
+#: src/ui/mainwindow.cpp:134
+msgid "Import legacy configuration..."
+msgstr "Importar configuração legada..."
+
+#: src/ui/mainwindow.cpp:139
+msgid "Import gSTM folder..."
+msgstr "Importar pasta do gSTM..."
+
+#: src/ui/mainwindow.cpp:144 src/ui/mainwindow.cpp:510
+msgid "Quit"
+msgstr "Sair"
+
+#: src/ui/mainwindow.cpp:148
+msgid "Keep running in system tray"
+msgstr "Continuar em execução na bandeja do sistema"
+
+#: src/ui/mainwindow.cpp:153
+msgid "Show notifications on failure"
+msgstr "Exibir notificações em caso de falha"
+
+#: src/ui/mainwindow.cpp:158
+msgid "Start KSTM automatically at login"
+msgstr "Iniciar o KSTM automaticamente ao entrar"
+
+#: src/ui/mainwindow.cpp:164 src/ui/mainwindow.cpp:824
+msgid "About KSTM Modern"
+msgstr "Sobre o KSTM Modern"
+
+#: src/ui/mainwindow.cpp:170
+msgid "&File"
+msgstr "&Arquivo"
+
+#: src/ui/mainwindow.cpp:177
+msgid "&Profile"
+msgstr "&Perfil"
+
+#: src/ui/mainwindow.cpp:182
+msgid "&Settings"
+msgstr "&Configurações"
+
+#: src/ui/mainwindow.cpp:187
+msgid "&Help"
+msgstr "A&juda"
+
+#: src/ui/mainwindow.cpp:190
+msgid "Main Toolbar"
+msgstr "Barra de ferramentas principal"
+
+#: src/ui/mainwindow.cpp:210
+msgid "Profiles"
+msgstr "Perfis"
+
+#: src/ui/mainwindow.cpp:234
+msgid "No profiles yet"
+msgstr "Nenhum perfil ainda"
+
+#: src/ui/mainwindow.cpp:242
+msgid "Create a profile or import an existing KSTM / gSTM configuration."
+msgstr "Crie um perfil ou importe uma configuração existente do KSTM / gSTM."
+
+#: src/ui/mainwindow.cpp:249
+msgid "Import..."
+msgstr "Importar..."
+
+#: src/ui/mainwindow.cpp:282
+msgid "SSH command:"
+msgstr "Comando SSH:"
+
+#: src/ui/mainwindow.cpp:292
+msgid "Tunnels:"
+msgstr "Túneis:"
+
+#: src/ui/mainwindow.cpp:298
+msgid "State"
+msgstr "Estado"
+
+#: src/ui/mainwindow.cpp:310
+msgid "Log:"
+msgstr "Registro:"
+
+#: src/ui/mainwindow.cpp:317
+msgid "SSH output and errors will appear here."
+msgstr "A saída e os erros do SSH aparecerão aqui."
+
+#: src/ui/mainwindow.cpp:344
+msgid "SSH tunnel manager"
+msgstr "Gerenciador de túneis SSH"
+
+#: src/ui/mainwindow.cpp:370 src/ui/mainwindow.cpp:500
+#: src/ui/mainwindow.cpp:720
+msgid "%1 — %2"
+msgstr "%1 — %2"
+
+#: src/ui/mainwindow.cpp:427
+msgid "Disabled"
+msgstr "Desabilitado"
+
+#: src/ui/mainwindow.cpp:444
+msgid "If a profile is active, disconnect it before editing."
+msgstr "Se um perfil estiver ativo, desconecte-o antes de editá-lo."
+
+#: src/ui/mainwindow.cpp:471
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: src/ui/mainwindow.cpp:491
+msgid "Show KSTM Modern"
+msgstr "Mostrar KSTM Modern"
+
+#: src/ui/mainwindow.cpp:529
+msgid "%1 of %2 profiles active"
+msgstr "%1 de %2 perfis ativos"
+
+#: src/ui/mainwindow.cpp:571
+msgid "Could not create profile"
+msgstr "Não foi possível criar o perfil"
+
+#: src/ui/mainwindow.cpp:597
+msgid "Could not update profile"
+msgstr "Não foi possível atualizar o perfil"
+
+#: src/ui/mainwindow.cpp:611
+msgid "Delete profile"
+msgstr "Excluir perfil"
+
+#: src/ui/mainwindow.cpp:612
+msgid "Delete the profile \"%1\"? This cannot be undone."
+msgstr "Excluir o perfil \"%1\"? Esta ação não pode ser desfeita."
+
+#: src/ui/mainwindow.cpp:620
+msgid "Could not delete profile"
+msgstr "Não foi possível excluir o perfil"
+
+#: src/ui/mainwindow.cpp:644
+msgid "Could not connect"
+msgstr "Não foi possível conectar"
+
+#: src/ui/mainwindow.cpp:667
+msgid "Import legacy configuration"
+msgstr "Importar configuração legada"
+
+#: src/ui/mainwindow.cpp:668
+msgid "KSTM/gSTM configuration (*.xml *.gstm);;All files (*)"
+msgstr "Configuração KSTM/gSTM (*.xml *.gstm);;Todos os arquivos (*)"
+
+#: src/ui/mainwindow.cpp:688
+msgid "Import gSTM folder"
+msgstr "Importar pasta do gSTM"
+
+#: src/ui/mainwindow.cpp:704
+msgid "Import complete"
+msgstr "Importação concluída"
+
+#: src/ui/mainwindow.cpp:705
+msgid "Imported %1 profile(s)."
+msgstr "%1 perfil(is) importado(s)."
+
+#: src/ui/mainwindow.cpp:709
+msgid "Import problems"
+msgstr "Problemas na importação"
+
+#: src/ui/mainwindow.cpp:748
+msgid "Connection failed: %1"
+msgstr "Falha na conexão: %1"
+
+#: src/ui/mainwindow.cpp:758
+msgid "SSH tunnel failed: %1"
+msgstr "Falha no túnel SSH: %1"
+
+#: src/ui/mainwindow.cpp:817
+msgid "Could not update autostart"
+msgstr "Não foi possível atualizar a inicialização automática"
+
+#: src/ui/mainwindow.cpp:825
+msgid "<h3>KSTM Modern %1</h3><p>KDE SSH tunnel manager, a modern rewrite inspired by KSTM and gSTM.</p><p>Licensed under the GNU General Public License v3.0 or later.</p><p>Copyright 2026 KSTM Modern contributors.<br>Original KSTM by Adrià Julià i Juanola.</p>"
+msgstr ""

@@ -11,7 +11,7 @@ using namespace kstm;
 
 namespace {
 
-Tunnel localTunnel(const QString &id = QStringLiteral("t1"), int port = 8080)
+Tunnel localTunnel(const QString& id = QStringLiteral("t1"), int port = 8080)
 {
     Tunnel t;
     t.id = id;
@@ -42,7 +42,7 @@ class TestDomain : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void validProfileHasNoIssues();
     void requiresNameAndHost();
     void rejectsInvalidHost_data();

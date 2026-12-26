@@ -10,14 +10,18 @@
 
 namespace kstm {
 
-struct ValidationResult {
+struct ValidationResult
+{
     QStringList errors;
     QStringList warnings;
 
-    bool isValid() const { return errors.isEmpty(); }
+    bool isValid() const
+    {
+        return errors.isEmpty();
+    }
 };
 
-ValidationResult validateTunnel(const Tunnel &tunnel);
-ValidationResult validateProfile(const Profile &profile);
+ValidationResult validateTunnel(const Tunnel& tunnel);
+ValidationResult validateProfile(const Profile& profile);
 
 } // namespace kstm

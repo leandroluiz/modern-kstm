@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+app-id: io.github.kstm.Kstm
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: kstm
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=ssh-auth
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --filesystem=~/.ssh
+  - --filesystem=~/.config/kstmrc
+  - --filesystem=~/.config/kstm-modern:create
+  - --filesystem=xdg-config/autostart:create
+modules:
+  - name: kstm-modern
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DKSTM_BUILD_TESTS=OFF
+      - -DKSTM_BUILD_INTEGRATION_TESTS=OFF
+      - -DKSTM_APP_ID=io.github.kstm.Kstm
+    sources:
+      - type: git
+        url: https://github.com/kstm-modern/kstm-modern.git
+        tag: v1.0.0

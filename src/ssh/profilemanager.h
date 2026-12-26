@@ -20,51 +20,57 @@ namespace kstm {
 class ProfileManager : public QObject
 {
     Q_OBJECT
-public:
+  public:
     using ProcessFactory = ConnectionController::ProcessFactory;
 
-    ProfileManager(ProfileStore store, ProcessFactory factory, Scheduler *scheduler,
-                   QString askpassPath = QString(), QObject *parent = nullptr);
+    ProfileManager(ProfileStore store, ProcessFactory factory, Scheduler* scheduler,
+                   QString askpassPath = QString(), QObject* parent = nullptr);
     ~ProfileManager() override;
 
-    bool load(QString *error = nullptr);
-    const QList<Profile> &profiles() const { return m_profiles; }
-    const Profile *profile(const QString &id) const;
-    int indexOf(const QString &id) const;
+    bool load(QString* error = nullptr);
+    const QList<Profile>& profiles() const
+    {
+        return m_profiles;
+    }
+    const Profile* profile(const QString& id) const;
+    int indexOf(const QString& id) const;
 
-    bool addProfile(const Profile &profile, QString *error = nullptr);
-    bool updateProfile(const Profile &profile, QString *error = nullptr);
-    bool removeProfile(const QString &id, QString *error = nullptr);
-    bool importProfiles(const QList<Profile> &profiles, QString *error = nullptr);
+    bool addProfile(const Profile& profile, QString* error = nullptr);
+    bool updateProfile(const Profile& profile, QString* error = nullptr);
+    bool removeProfile(const QString& id, QString* error = nullptr);
+    bool importProfiles(const QList<Profile>& profiles, QString* error = nullptr);
 
-    bool connectProfile(const QString &id, QString *error = nullptr);
-    void disconnectProfile(const QString &id);
+    bool connectProfile(const QString& id, QString* error = nullptr);
+    void disconnectProfile(const QString& id);
     void connectAutoProfiles();
     void shutdown();
 
-    ConnectionState state(const QString &id) const;
-    QStringList log(const QString &id) const;
-    SshCommand commandFor(const QString &id) const;
-    QString askpassPath() const { return m_askpassPath; }
+    ConnectionState state(const QString& id) const;
+    QStringList log(const QString& id) const;
+    SshCommand commandFor(const QString& id) const;
+    QString askpassPath() const
+    {
+        return m_askpassPath;
+    }
 
-Q_SIGNALS:
+  Q_SIGNALS:
     void profilesChanged();
-    void stateChanged(const QString &id, kstm::ConnectionState state);
-    void logReceived(const QString &id, const QString &text);
-    void failure(const QString &id, const QString &message);
+    void stateChanged(const QString& id, kstm::ConnectionState state);
+    void logReceived(const QString& id, const QString& text);
+    void failure(const QString& id, const QString& message);
 
-private:
-    ConnectionController *controller(const QString &id) const;
-    ConnectionController *ensureController(const QString &id);
+  private:
+    ConnectionController* controller(const QString& id) const;
+    ConnectionController* ensureController(const QString& id);
     void clearControllers();
-    static QString uniqueName(const QString &requested, QSet<QString> &usedNames);
+    static QString uniqueName(const QString& requested, QSet<QString>& usedNames);
 
     ProfileStore m_store;
     ProcessFactory m_factory;
-    Scheduler *m_scheduler;
+    Scheduler* m_scheduler;
     QString m_askpassPath;
     QList<Profile> m_profiles;
-    QHash<QString, ConnectionController *> m_controllers;
+    QHash<QString, ConnectionController*> m_controllers;
 };
 
 } // namespace kstm

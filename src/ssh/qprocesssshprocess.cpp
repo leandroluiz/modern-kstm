@@ -12,8 +12,7 @@
 
 namespace kstm {
 
-QProcessSshProcess::QProcessSshProcess(QObject *parent)
-    : SshProcess(parent)
+QProcessSshProcess::QProcessSshProcess(QObject* parent) : SshProcess(parent)
 {
     connect(&m_process, &QProcess::started, this, &SshProcess::started);
     connect(&m_process, &QProcess::readyReadStandardError, this, [this]() {
@@ -27,13 +26,14 @@ QProcessSshProcess::QProcessSshProcess(QObject *parent)
             Q_EMIT failedToStart(m_process.errorString());
         }
     });
-    connect(&m_process, &QProcess::finished, this, [this](int exitCode, QProcess::ExitStatus status) {
-        const QByteArray remaining = m_process.readAllStandardError();
-        if (!remaining.isEmpty()) {
-            Q_EMIT standardError(QString::fromLocal8Bit(remaining));
-        }
-        Q_EMIT finished(exitCode, status == QProcess::CrashExit);
-    });
+    connect(&m_process, &QProcess::finished, this,
+            [this](int exitCode, QProcess::ExitStatus status) {
+                const QByteArray remaining = m_process.readAllStandardError();
+                if (!remaining.isEmpty()) {
+                    Q_EMIT standardError(QString::fromLocal8Bit(remaining));
+                }
+                Q_EMIT finished(exitCode, status == QProcess::CrashExit);
+            });
 }
 
 QProcessSshProcess::~QProcessSshProcess()
@@ -47,7 +47,7 @@ QProcessSshProcess::~QProcessSshProcess()
     }
 }
 
-void QProcessSshProcess::start(const SshCommand &command)
+void QProcessSshProcess::start(const SshCommand& command)
 {
     m_process.setProgram(command.program);
     m_process.setArguments(command.arguments);

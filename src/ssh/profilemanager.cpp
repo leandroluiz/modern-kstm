@@ -18,20 +18,17 @@ QString newId()
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
-QString validationMessage(const ValidationResult &result)
+QString validationMessage(const ValidationResult& result)
 {
     return result.errors.join(QLatin1Char('\n'));
 }
 
 } // namespace
 
-ProfileManager::ProfileManager(ProfileStore store, ProcessFactory factory, Scheduler *scheduler,
-                               QString askpassPath, QObject *parent)
-    : QObject(parent)
-    , m_store(std::move(store))
-    , m_factory(std::move(factory))
-    , m_scheduler(scheduler)
-    , m_askpassPath(std::move(askpassPath))
+ProfileManager::ProfileManager(ProfileStore store, ProcessFactory factory, Scheduler* scheduler,
+                               QString askpassPath, QObject* parent)
+    : QObject(parent), m_store(std::move(store)), m_factory(std::move(factory)),
+      m_scheduler(scheduler), m_askpassPath(std::move(askpassPath))
 {
 }
 
@@ -40,7 +37,7 @@ ProfileManager::~ProfileManager()
     shutdown();
 }
 
-bool ProfileManager::load(QString *error)
+bool ProfileManager::load(QString* error)
 {
     const LoadResult result = m_store.load();
     if (!result.isOk()) {
@@ -55,7 +52,7 @@ bool ProfileManager::load(QString *error)
     return true;
 }
 
-const Profile *ProfileManager::profile(const QString &id) const
+const Profile* ProfileManager::profile(const QString& id) const
 {
     const int index = indexOf(id);
     if (index < 0) {
@@ -64,7 +61,7 @@ const Profile *ProfileManager::profile(const QString &id) const
     return &m_profiles.at(index);
 }
 
-int ProfileManager::indexOf(const QString &id) const
+int ProfileManager::indexOf(const QString& id) const
 {
     for (int i = 0; i < m_profiles.size(); ++i) {
         if (m_profiles.at(i).id == id) {
@@ -74,7 +71,7 @@ int ProfileManager::indexOf(const QString &id) const
     return -1;
 }
 
-bool ProfileManager::addProfile(const Profile &profile, QString *error)
+bool ProfileManager::addProfile(const Profile& profile, QString* error)
 {
     const ValidationResult validation = validateProfile(profile);
     if (!validation.isValid()) {
@@ -87,7 +84,7 @@ bool ProfileManager::addProfile(const Profile &profile, QString *error)
     if (candidate.id.isEmpty()) {
         candidate.id = newId();
     }
-    for (const Profile &existing : m_profiles) {
+    for (const Profile& existing : m_profiles) {
         if (existing.id == candidate.id) {
             if (error) {
                 *error = QStringLiteral("A profile with this id already exists.");
@@ -96,7 +93,8 @@ bool ProfileManager::addProfile(const Profile &profile, QString *error)
         }
         if (existing.name.trimmed().compare(candidate.name.trimmed(), Qt::CaseInsensitive) == 0) {
             if (error) {
-                *error = QStringLiteral("A profile named \"%1\" already exists.").arg(candidate.name);
+                *error =
+                    QStringLiteral("A profile named \"%1\" already exists.").arg(candidate.name);
             }
             return false;
         }
@@ -112,7 +110,7 @@ bool ProfileManager::addProfile(const Profile &profile, QString *error)
     return true;
 }
 
-bool ProfileManager::updateProfile(const Profile &profile, QString *error)
+bool ProfileManager::updateProfile(const Profile& profile, QString* error)
 {
     const int index = indexOf(profile.id);
     if (index < 0) {
@@ -121,7 +119,7 @@ bool ProfileManager::updateProfile(const Profile &profile, QString *error)
         }
         return false;
     }
-    if (const ConnectionController *c = controller(profile.id); c && c->isActive()) {
+    if (const ConnectionController* c = controller(profile.id); c && c->isActive()) {
         if (error) {
             *error = QStringLiteral("Disconnect the profile before editing it.");
         }
@@ -135,9 +133,8 @@ bool ProfileManager::updateProfile(const Profile &profile, QString *error)
         return false;
     }
     for (int i = 0; i < m_profiles.size(); ++i) {
-        if (i != index
-            && m_profiles.at(i).name.trimmed().compare(profile.name.trimmed(), Qt::CaseInsensitive)
-                == 0) {
+        if (i != index && m_profiles.at(i).name.trimmed().compare(profile.name.trimmed(),
+                                                                  Qt::CaseInsensitive) == 0) {
             if (error) {
                 *error = QStringLiteral("A profile named \"%1\" already exists.").arg(profile.name);
             }
@@ -155,7 +152,7 @@ bool ProfileManager::updateProfile(const Profile &profile, QString *error)
     return true;
 }
 
-bool ProfileManager::removeProfile(const QString &id, QString *error)
+bool ProfileManager::removeProfile(const QString& id, QString* error)
 {
     const int index = indexOf(id);
     if (index < 0) {
@@ -164,7 +161,7 @@ bool ProfileManager::removeProfile(const QString &id, QString *error)
         }
         return false;
     }
-    if (const ConnectionController *c = controller(id); c && c->isActive()) {
+    if (const ConnectionController* c = controller(id); c && c->isActive()) {
         if (error) {
             *error = QStringLiteral("Disconnect the profile before removing it.");
         }
@@ -176,7 +173,7 @@ bool ProfileManager::removeProfile(const QString &id, QString *error)
     if (!m_store.save(updated, error)) {
         return false;
     }
-    if (ConnectionController *c = m_controllers.take(id)) {
+    if (ConnectionController* c = m_controllers.take(id)) {
         delete c;
     }
     m_profiles = updated;
@@ -184,31 +181,31 @@ bool ProfileManager::removeProfile(const QString &id, QString *error)
     return true;
 }
 
-bool ProfileManager::importProfiles(const QList<Profile> &profiles, QString *error)
+bool ProfileManager::importProfiles(const QList<Profile>& profiles, QString* error)
 {
     if (profiles.isEmpty()) {
         return true;
     }
 
     QSet<QString> usedNames;
-    for (const Profile &existing : m_profiles) {
+    for (const Profile& existing : m_profiles) {
         usedNames.insert(existing.name.trimmed().toLower());
     }
 
     QList<Profile> updated = m_profiles;
-    for (const Profile &imported : profiles) {
+    for (const Profile& imported : profiles) {
         Profile candidate = imported;
         candidate.id = newId();
         candidate.name = uniqueName(candidate.name, usedNames);
         const ValidationResult validation = validateProfile(candidate);
         if (!validation.isValid()) {
             if (error) {
-                *error = QStringLiteral("%1: %2")
-                             .arg(candidate.name, validationMessage(validation));
+                *error =
+                    QStringLiteral("%1: %2").arg(candidate.name, validationMessage(validation));
             }
             return false;
         }
-        for (Tunnel &tunnel : candidate.tunnels) {
+        for (Tunnel& tunnel : candidate.tunnels) {
             if (tunnel.id.isEmpty()) {
                 tunnel.id = newId();
             }
@@ -224,16 +221,16 @@ bool ProfileManager::importProfiles(const QList<Profile> &profiles, QString *err
     return true;
 }
 
-bool ProfileManager::connectProfile(const QString &id, QString *error)
+bool ProfileManager::connectProfile(const QString& id, QString* error)
 {
-    const Profile *stored = profile(id);
+    const Profile* stored = profile(id);
     if (!stored) {
         if (error) {
             *error = QStringLiteral("Profile not found.");
         }
         return false;
     }
-    if (ConnectionController *existing = controller(id); existing && existing->isActive()) {
+    if (ConnectionController* existing = controller(id); existing && existing->isActive()) {
         if (error) {
             *error = QStringLiteral("Profile is already active.");
         }
@@ -251,7 +248,7 @@ bool ProfileManager::connectProfile(const QString &id, QString *error)
     options.autoRestart = stored->autoRestart;
     options.maxRestarts = stored->maxRestarts;
 
-    ConnectionController *c = ensureController(id);
+    ConnectionController* c = ensureController(id);
     const bool started = c->start(buildSshCommand(*stored, m_askpassPath), options);
     if (!started && error) {
         *error = QStringLiteral("Profile is already active.");
@@ -259,9 +256,9 @@ bool ProfileManager::connectProfile(const QString &id, QString *error)
     return started;
 }
 
-void ProfileManager::disconnectProfile(const QString &id)
+void ProfileManager::disconnectProfile(const QString& id)
 {
-    if (ConnectionController *c = controller(id)) {
+    if (ConnectionController* c = controller(id)) {
         c->disconnect();
     }
 }
@@ -269,7 +266,7 @@ void ProfileManager::disconnectProfile(const QString &id)
 void ProfileManager::connectAutoProfiles()
 {
     const QList<Profile> profiles = m_profiles;
-    for (const Profile &p : profiles) {
+    for (const Profile& p : profiles) {
         if (p.autoConnect) {
             QString ignored;
             connectProfile(p.id, &ignored);
@@ -280,53 +277,53 @@ void ProfileManager::connectAutoProfiles()
 void ProfileManager::shutdown()
 {
     const auto controllers = m_controllers;
-    for (ConnectionController *c : controllers) {
+    for (ConnectionController* c : controllers) {
         c->disconnect();
     }
     clearControllers();
 }
 
-ConnectionState ProfileManager::state(const QString &id) const
+ConnectionState ProfileManager::state(const QString& id) const
 {
-    if (const ConnectionController *c = controller(id)) {
+    if (const ConnectionController* c = controller(id)) {
         return c->state();
     }
     return ConnectionState::Disconnected;
 }
 
-QStringList ProfileManager::log(const QString &id) const
+QStringList ProfileManager::log(const QString& id) const
 {
-    if (const ConnectionController *c = controller(id)) {
+    if (const ConnectionController* c = controller(id)) {
         return c->log();
     }
     return {};
 }
 
-SshCommand ProfileManager::commandFor(const QString &id) const
+SshCommand ProfileManager::commandFor(const QString& id) const
 {
-    if (const Profile *p = profile(id)) {
+    if (const Profile* p = profile(id)) {
         return buildSshCommand(*p, m_askpassPath);
     }
     return {};
 }
 
-ConnectionController *ProfileManager::controller(const QString &id) const
+ConnectionController* ProfileManager::controller(const QString& id) const
 {
     return m_controllers.value(id, nullptr);
 }
 
-ConnectionController *ProfileManager::ensureController(const QString &id)
+ConnectionController* ProfileManager::ensureController(const QString& id)
 {
-    if (ConnectionController *existing = controller(id)) {
+    if (ConnectionController* existing = controller(id)) {
         return existing;
     }
-    auto *c = new ConnectionController(m_factory, m_scheduler, this);
+    auto* c = new ConnectionController(m_factory, m_scheduler, this);
     connect(c, &ConnectionController::stateChanged, this,
             [this, id](ConnectionState state) { Q_EMIT stateChanged(id, state); });
     connect(c, &ConnectionController::logReceived, this,
-            [this, id](const QString &text) { Q_EMIT logReceived(id, text); });
+            [this, id](const QString& text) { Q_EMIT logReceived(id, text); });
     connect(c, &ConnectionController::failure, this,
-            [this, id](const QString &message) { Q_EMIT failure(id, message); });
+            [this, id](const QString& message) { Q_EMIT failure(id, message); });
     m_controllers.insert(id, c);
     return c;
 }
@@ -335,12 +332,12 @@ void ProfileManager::clearControllers()
 {
     const auto controllers = m_controllers;
     m_controllers.clear();
-    for (ConnectionController *c : controllers) {
+    for (ConnectionController* c : controllers) {
         delete c;
     }
 }
 
-QString ProfileManager::uniqueName(const QString &requested, QSet<QString> &usedNames)
+QString ProfileManager::uniqueName(const QString& requested, QSet<QString>& usedNames)
 {
     QString base = requested.trimmed();
     if (base.isEmpty()) {

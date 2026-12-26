@@ -13,8 +13,8 @@ namespace kstm {
 class Scheduler : public QObject
 {
     Q_OBJECT
-public:
-    explicit Scheduler(QObject *parent = nullptr);
+  public:
+    explicit Scheduler(QObject* parent = nullptr);
     ~Scheduler() override;
 
     virtual int schedule(int delayMs, std::function<void()> callback) = 0;
@@ -24,16 +24,16 @@ public:
 class QtScheduler : public Scheduler
 {
     Q_OBJECT
-public:
-    explicit QtScheduler(QObject *parent = nullptr);
+  public:
+    explicit QtScheduler(QObject* parent = nullptr);
     ~QtScheduler() override;
 
     int schedule(int delayMs, std::function<void()> callback) override;
     void cancel(int token) override;
 
-private:
+  private:
     int m_nextToken = 1;
-    QHash<int, QTimer *> m_timers;
+    QHash<int, QTimer*> m_timers;
 };
 
 } // namespace kstm

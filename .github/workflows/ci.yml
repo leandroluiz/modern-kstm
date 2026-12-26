@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Fedora 44 build and tests
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:44
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            cmake ninja-build gcc-c++ gettext \
+            qt6-qtbase-devel \
+            kf6-kconfig-devel kf6-kcoreaddons-devel kf6-kdbusaddons-devel \
+            kf6-ki18n-devel kf6-knotifications-devel \
+            kf6-kstatusnotifieritem-devel kf6-kwidgetsaddons-devel \
+            openssh-clients openssh-server \
+            desktop-file-utils appstream reuse clang-tools-extra git
+
+      - name: Configure
+        run: cmake --preset debug
+
+      - name: Build
+        run: cmake --build --preset debug
+
+      - name: Run unit and integration tests
+        run: ctest --preset debug
+
+      - name: Validate desktop entry
+        run: desktop-file-validate build/debug/io.github.kstm.Kstm.desktop
+
+      - name: Validate AppStream metadata
+        run: appstreamcli validate --no-net build/debug/io.github.kstm.Kstm.metainfo.xml
+
+      - name: Check formatting
+        run: |
+          find src tests -type f \( -name '*.cpp' -o -name '*.h' \) -print0 \
+            | xargs -0 clang-format --dry-run --Werror
+
+      - name: REUSE compliance
+        run: reuse lint
+
+      - name: Install staging
+        run: |
+          DESTDIR="$PWD/stage" cmake --install build/debug --prefix /usr
+          test -x stage/usr/bin/kstm
+          test -f stage/usr/share/applications/io.github.kstm.Kstm.desktop
+          test -f stage/usr/share/metainfo/io.github.kstm.Kstm.metainfo.xml
+          test -f stage/usr/share/icons/hicolor/scalable/apps/io.github.kstm.Kstm.svg
+          test -f stage/usr/share/locale/pt_BR/LC_MESSAGES/kstm.mo

@@ -25,7 +25,7 @@ QString newId()
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
-QJsonObject tunnelToJson(const Tunnel &tunnel)
+QJsonObject tunnelToJson(const Tunnel& tunnel)
 {
     return QJsonObject{
         {QStringLiteral("id"), tunnel.id},
@@ -39,10 +39,10 @@ QJsonObject tunnelToJson(const Tunnel &tunnel)
     };
 }
 
-QJsonObject profileToJson(const Profile &profile)
+QJsonObject profileToJson(const Profile& profile)
 {
     QJsonArray tunnels;
-    for (const Tunnel &tunnel : profile.tunnels) {
+    for (const Tunnel& tunnel : profile.tunnels) {
         tunnels.append(tunnelToJson(tunnel));
     }
     return QJsonObject{
@@ -61,10 +61,10 @@ QJsonObject profileToJson(const Profile &profile)
     };
 }
 
-QByteArray serializeProfiles(const QList<Profile> &profiles)
+QByteArray serializeProfiles(const QList<Profile>& profiles)
 {
     QJsonArray array;
-    for (const Profile &profile : profiles) {
+    for (const Profile& profile : profiles) {
         array.append(profileToJson(profile));
     }
     const QJsonObject root{
@@ -74,7 +74,7 @@ QByteArray serializeProfiles(const QList<Profile> &profiles)
     return QJsonDocument(root).toJson(QJsonDocument::Indented);
 }
 
-bool fail(QString *error, const QString &message)
+bool fail(QString* error, const QString& message)
 {
     if (error) {
         *error = message;
@@ -82,7 +82,7 @@ bool fail(QString *error, const QString &message)
     return false;
 }
 
-bool parseTunnel(const QJsonValue &value, Tunnel *tunnel, int index, QString *error)
+bool parseTunnel(const QJsonValue& value, Tunnel* tunnel, int index, QString* error)
 {
     if (!value.isObject()) {
         return fail(error, QStringLiteral("Tunnel #%1 must be an object.").arg(index + 1));
@@ -97,8 +97,9 @@ bool parseTunnel(const QJsonValue &value, Tunnel *tunnel, int index, QString *er
     const QString typeText = object.value(QStringLiteral("type")).toString(QStringLiteral("local"));
     const auto type = tunnelTypeFromString(typeText);
     if (!type) {
-        return fail(error,
-                    QStringLiteral("Tunnel #%1 has an invalid type \"%2\".").arg(index + 1).arg(typeText));
+        return fail(
+            error,
+            QStringLiteral("Tunnel #%1 has an invalid type \"%2\".").arg(index + 1).arg(typeText));
     }
     tunnel->type = *type;
     tunnel->bindAddress =
@@ -111,7 +112,7 @@ bool parseTunnel(const QJsonValue &value, Tunnel *tunnel, int index, QString *er
     return true;
 }
 
-bool parseProfile(const QJsonValue &value, Profile *profile, int index, QString *error)
+bool parseProfile(const QJsonValue& value, Profile* profile, int index, QString* error)
 {
     if (!value.isObject()) {
         return fail(error, QStringLiteral("Profile #%1 must be an object.").arg(index + 1));
@@ -127,8 +128,7 @@ bool parseProfile(const QJsonValue &value, Profile *profile, int index, QString 
     profile->user = object.value(QStringLiteral("user")).toString();
     profile->identityFile = object.value(QStringLiteral("identityFile")).toString();
     profile->askpass = object.value(QStringLiteral("askpass")).toBool(true);
-    profile->acceptNewHostKeys =
-        object.value(QStringLiteral("acceptNewHostKeys")).toBool(false);
+    profile->acceptNewHostKeys = object.value(QStringLiteral("acceptNewHostKeys")).toBool(false);
     profile->autoConnect = object.value(QStringLiteral("autoConnect")).toBool(false);
     profile->autoRestart = object.value(QStringLiteral("autoRestart")).toBool(false);
     profile->maxRestarts = object.value(QStringLiteral("maxRestarts")).toInt(3);
@@ -136,7 +136,8 @@ bool parseProfile(const QJsonValue &value, Profile *profile, int index, QString 
     const QJsonValue tunnelsValue = object.value(QStringLiteral("tunnels"));
     if (!tunnelsValue.isUndefined() && !tunnelsValue.isNull()) {
         if (!tunnelsValue.isArray()) {
-            return fail(error, QStringLiteral("Profile #%1: \"tunnels\" must be an array.").arg(index + 1));
+            return fail(
+                error, QStringLiteral("Profile #%1: \"tunnels\" must be an array.").arg(index + 1));
         }
         const QJsonArray tunnels = tunnelsValue.toArray();
         for (int i = 0; i < tunnels.size(); ++i) {
@@ -150,7 +151,7 @@ bool parseProfile(const QJsonValue &value, Profile *profile, int index, QString 
     return true;
 }
 
-bool deserializeProfiles(const QByteArray &data, QList<Profile> *profiles, QString *error)
+bool deserializeProfiles(const QByteArray& data, QList<Profile>* profiles, QString* error)
 {
     QJsonParseError parseError;
     const QJsonDocument document = QJsonDocument::fromJson(data, &parseError);
@@ -165,9 +166,9 @@ bool deserializeProfiles(const QByteArray &data, QList<Profile> *profiles, QStri
     const QJsonObject root = document.object();
     const QJsonValue versionValue = root.value(QStringLiteral("version"));
     if (!versionValue.isDouble() || versionValue.toInt(-1) != kSchemaVersion) {
-        return fail(error,
-                    QStringLiteral("Unsupported profiles file version: expected %1.")
-                        .arg(kSchemaVersion));
+        return fail(
+            error,
+            QStringLiteral("Unsupported profiles file version: expected %1.").arg(kSchemaVersion));
     }
     const QJsonValue profilesValue = root.value(QStringLiteral("profiles"));
     if (!profilesValue.isArray()) {
@@ -189,10 +190,7 @@ bool deserializeProfiles(const QByteArray &data, QList<Profile> *profiles, QStri
 
 } // namespace
 
-ProfileStore::ProfileStore(QString filePath)
-    : m_filePath(std::move(filePath))
-{
-}
+ProfileStore::ProfileStore(QString filePath) : m_filePath(std::move(filePath)) {}
 
 QString ProfileStore::defaultFilePath()
 {
@@ -227,13 +225,12 @@ LoadResult ProfileStore::load() const
     return result;
 }
 
-bool ProfileStore::save(const QList<Profile> &profiles, QString *error) const
+bool ProfileStore::save(const QList<Profile>& profiles, QString* error) const
 {
     const QFileInfo info(m_filePath);
     if (!QDir().mkpath(info.absolutePath())) {
-        return fail(error,
-                    QStringLiteral("Could not create configuration directory %1.")
-                        .arg(info.absolutePath()));
+        return fail(error, QStringLiteral("Could not create configuration directory %1.")
+                               .arg(info.absolutePath()));
     }
 
     QSaveFile file(m_filePath);

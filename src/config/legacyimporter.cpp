@@ -18,7 +18,7 @@ QString newId()
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
-QString readRootElement(QXmlStreamReader &xml)
+QString readRootElement(QXmlStreamReader& xml)
 {
     while (!xml.atEnd()) {
         xml.readNext();
@@ -29,7 +29,7 @@ QString readRootElement(QXmlStreamReader &xml)
     return {};
 }
 
-QString errorString(const QXmlStreamReader &xml)
+QString errorString(const QXmlStreamReader& xml)
 {
     return QStringLiteral("XML error at line %1, column %2: %3")
         .arg(xml.lineNumber())
@@ -37,7 +37,7 @@ QString errorString(const QXmlStreamReader &xml)
         .arg(xml.errorString());
 }
 
-int parseRestartLimit(const QString &text, int fallback)
+int parseRestartLimit(const QString& text, int fallback)
 {
     bool ok = false;
     const int value = text.trimmed().toInt(&ok);
@@ -47,7 +47,7 @@ int parseRestartLimit(const QString &text, int fallback)
     return value;
 }
 
-int parsePortOr(const QString &text, int fallback)
+int parsePortOr(const QString& text, int fallback)
 {
     bool ok = false;
     const int value = text.trimmed().toInt(&ok);
@@ -59,7 +59,7 @@ int parsePortOr(const QString &text, int fallback)
 
 } // namespace
 
-ImportResult LegacyImporter::fromKstmXml(const QByteArray &data)
+ImportResult LegacyImporter::fromKstmXml(const QByteArray& data)
 {
     ImportResult result;
     QXmlStreamReader xml(data);
@@ -132,8 +132,8 @@ ImportResult LegacyImporter::fromKstmXml(const QByteArray &data)
             if (allowRemote && tunnel.type == TunnelType::Local) {
                 tunnel.bindAddress = QStringLiteral("0.0.0.0");
             }
-            tunnel.listenPort = parsePortOr(
-                tunnelAttributes.value(QStringLiteral("port")).toString(), 8080);
+            tunnel.listenPort =
+                parsePortOr(tunnelAttributes.value(QStringLiteral("port")).toString(), 8080);
             tunnel.remoteHost =
                 tunnelAttributes.value(QStringLiteral("hostname")).toString().trimmed();
             tunnel.remotePort =
@@ -151,7 +151,7 @@ ImportResult LegacyImporter::fromKstmXml(const QByteArray &data)
     return result;
 }
 
-ImportResult LegacyImporter::fromGstmXml(const QByteArray &data)
+ImportResult LegacyImporter::fromGstmXml(const QByteArray& data)
 {
     ImportResult result;
     QXmlStreamReader xml(data);
@@ -228,9 +228,10 @@ ImportResult LegacyImporter::fromGstmXml(const QByteArray &data)
             }
             if (tunnel.name.isEmpty()) {
                 const bool needsHost = tunnel.type == TunnelType::Remote;
-                const QString typeName = tunnel.type == TunnelType::Local
-                    ? QStringLiteral("Local")
-                    : (needsHost ? QStringLiteral("Remote") : QStringLiteral("SOCKS"));
+                const QString typeName =
+                    tunnel.type == TunnelType::Local
+                        ? QStringLiteral("Local")
+                        : (needsHost ? QStringLiteral("Remote") : QStringLiteral("SOCKS"));
                 tunnel.name = QStringLiteral("%1 %2").arg(typeName).arg(profile.tunnels.size() + 1);
             }
             profile.tunnels.append(tunnel);
@@ -261,7 +262,7 @@ ImportResult LegacyImporter::fromGstmXml(const QByteArray &data)
 
     // gSTM does not name individual tunnels; ensure each one has a useful display name.
     int generatedIndex = 1;
-    for (Tunnel &tunnel : profile.tunnels) {
+    for (Tunnel& tunnel : profile.tunnels) {
         if (tunnel.name.isEmpty()) {
             tunnel.name = QStringLiteral("Tunnel %1").arg(generatedIndex);
         }
@@ -272,13 +273,12 @@ ImportResult LegacyImporter::fromGstmXml(const QByteArray &data)
     return result;
 }
 
-ImportResult LegacyImporter::fromFile(const QString &path)
+ImportResult LegacyImporter::fromFile(const QString& path)
 {
     ImportResult result;
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        result.errors.append(
-            QStringLiteral("Could not read %1: %2").arg(path, file.errorString()));
+        result.errors.append(QStringLiteral("Could not read %1: %2").arg(path, file.errorString()));
         return result;
     }
     const QByteArray data = file.readAll();
@@ -287,14 +287,15 @@ ImportResult LegacyImporter::fromFile(const QString &path)
     QXmlStreamReader xml(data);
     const QString root = readRootElement(xml);
     if (xml.hasError()) {
-        result.errors.append(QStringLiteral("%1: %2").arg(QFileInfo(path).fileName(), errorString(xml)));
+        result.errors.append(
+            QStringLiteral("%1: %2").arg(QFileInfo(path).fileName(), errorString(xml)));
         return result;
     }
     if (root == QStringLiteral("kstm")) {
         ImportResult parsed = fromKstmXml(data);
         if (!parsed.errors.isEmpty()) {
-            result.errors.append(
-                QStringLiteral("%1: %2").arg(QFileInfo(path).fileName(), parsed.errors.join(QStringLiteral("; "))));
+            result.errors.append(QStringLiteral("%1: %2").arg(
+                QFileInfo(path).fileName(), parsed.errors.join(QStringLiteral("; "))));
         }
         result.profiles = parsed.profiles;
         return result;
@@ -302,8 +303,8 @@ ImportResult LegacyImporter::fromFile(const QString &path)
     if (root == QStringLiteral("sshtunnel")) {
         ImportResult parsed = fromGstmXml(data);
         if (!parsed.errors.isEmpty()) {
-            result.errors.append(
-                QStringLiteral("%1: %2").arg(QFileInfo(path).fileName(), parsed.errors.join(QStringLiteral("; "))));
+            result.errors.append(QStringLiteral("%1: %2").arg(
+                QFileInfo(path).fileName(), parsed.errors.join(QStringLiteral("; "))));
         }
         result.profiles = parsed.profiles;
         return result;
@@ -313,7 +314,7 @@ ImportResult LegacyImporter::fromFile(const QString &path)
     return result;
 }
 
-ImportResult LegacyImporter::fromGstmDirectory(const QString &path)
+ImportResult LegacyImporter::fromGstmDirectory(const QString& path)
 {
     ImportResult result;
     QDir directory(path);
@@ -321,8 +322,9 @@ ImportResult LegacyImporter::fromGstmDirectory(const QString &path)
         result.errors.append(QStringLiteral("Directory not found: %1").arg(path));
         return result;
     }
-    const QStringList files = directory.entryList({QStringLiteral("*.gstm")}, QDir::Files, QDir::Name);
-    for (const QString &name : files) {
+    const QStringList files =
+        directory.entryList({QStringLiteral("*.gstm")}, QDir::Files, QDir::Name);
+    for (const QString& name : files) {
         QFile file(directory.filePath(name));
         if (!file.open(QIODevice::ReadOnly)) {
             result.errors.append(
@@ -332,7 +334,7 @@ ImportResult LegacyImporter::fromGstmDirectory(const QString &path)
         const QByteArray data = file.readAll();
         file.close();
         ImportResult parsed = fromGstmXml(data);
-        for (const QString &error : parsed.errors) {
+        for (const QString& error : parsed.errors) {
             result.errors.append(QStringLiteral("%1: %2").arg(name, error));
         }
         result.profiles.append(parsed.profiles);

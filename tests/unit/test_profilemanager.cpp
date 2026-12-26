@@ -15,7 +15,7 @@ using namespace kstm::test;
 
 namespace {
 
-Profile makeProfile(const QString &id, const QString &name, bool autoConnect = false)
+Profile makeProfile(const QString& id, const QString& name, bool autoConnect = false)
 {
     Profile p;
     p.id = id;
@@ -33,12 +33,16 @@ Profile makeProfile(const QString &id, const QString &name, bool autoConnect = f
     return p;
 }
 
-struct ManagerFixture {
+struct ManagerFixture
+{
     QTemporaryDir dir;
-    QList<FakeProcess *> processes;
+    QList<FakeProcess*> processes;
     FakeScheduler scheduler;
 
-    ProfileStore store() const { return ProfileStore(dir.filePath(QStringLiteral("profiles.json"))); }
+    ProfileStore store() const
+    {
+        return ProfileStore(dir.filePath(QStringLiteral("profiles.json")));
+    }
 
     ProfileManager::ProcessFactory factory = [this]() -> std::unique_ptr<SshProcess> {
         auto process = std::make_unique<FakeProcess>();
@@ -53,7 +57,7 @@ class TestProfileManager : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void addsUpdatesAndRemovesProfilesPersistently();
     void rejectsInvalidProfileAndDuplicateName();
     void connectsUsingStoredProfileAndAskpassPath();
@@ -119,7 +123,7 @@ void TestProfileManager::connectsUsingStoredProfileAndAskpassPath()
 {
     ManagerFixture f;
     ProfileManager manager(f.store(), f.factory, &f.scheduler,
-                          QStringLiteral("/usr/bin/ksshaskpass"));
+                           QStringLiteral("/usr/bin/ksshaskpass"));
     QVERIFY(manager.load());
 
     Profile p = makeProfile(QStringLiteral("p1"), QStringLiteral("One"));

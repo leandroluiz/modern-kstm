@@ -1,0 +1,7 @@
+<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<RCC>
+  <qresource prefix="/">
+    <file alias="icons/kstm.svg">../icons/kstm.svg</file>
+  </qresource>
+</RCC>

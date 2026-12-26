@@ -16,9 +16,10 @@ enum class TunnelType {
 };
 
 QString tunnelTypeToString(TunnelType type);
-std::optional<TunnelType> tunnelTypeFromString(const QString &value);
+std::optional<TunnelType> tunnelTypeFromString(const QString& value);
 
-struct Tunnel {
+struct Tunnel
+{
     QString id;
     QString name;
     TunnelType type = TunnelType::Local;
@@ -28,7 +29,7 @@ struct Tunnel {
     int remotePort = 80;
     bool enabled = true;
 
-    bool operator==(const Tunnel &other) const = default;
+    bool operator==(const Tunnel& other) const = default;
 };
 
 } // namespace kstm

@@ -4,14 +4,15 @@
 #include "domain/profile.h"
 #include "ssh/commandbuilder.h"
 
+#include <QDir>
 #include <QTest>
 
 using namespace kstm;
 
 namespace {
 
-Tunnel tunnel(const QString &id, TunnelType type, const QString &bind, int listenPort,
-              const QString &remoteHost = QString(), int remotePort = 0, bool enabled = true)
+Tunnel tunnel(const QString& id, TunnelType type, const QString& bind, int listenPort,
+              const QString& remoteHost = QString(), int remotePort = 0, bool enabled = true)
 {
     Tunnel t;
     t.id = id;
@@ -34,7 +35,7 @@ Profile baseProfile()
     return p;
 }
 
-int indexOfSequence(const QStringList &args, const QStringList &sequence)
+int indexOfSequence(const QStringList& args, const QStringList& sequence)
 {
     if (sequence.isEmpty() || sequence.size() > args.size()) {
         return -1;
@@ -60,10 +61,11 @@ class TestCommandBuilder : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void buildsAllForwardTypes();
     void omitsOptionalConnectionArguments();
     void includesExplicitConnectionArguments();
+    void expandsTildeInIdentityFile();
     void omitsDisabledTunnels();
     void formatsIpv6AndWildcardAddresses();
     void handlesAskpass();
@@ -90,18 +92,14 @@ void TestCommandBuilder::buildsAllForwardTypes()
     QCOMPARE(cmd.program, QStringLiteral("ssh"));
     QVERIFY(cmd.arguments.contains(QStringLiteral("-N")));
     QVERIFY(cmd.arguments.contains(QStringLiteral("-T")));
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-o"),
+                                            QStringLiteral("ExitOnForwardFailure=yes")}) >= 0);
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-L"),
+                                            QStringLiteral("127.0.0.1:8080:localhost:80")}) >= 0);
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-R"),
+                                            QStringLiteral("127.0.0.1:9000:internal:22")}) >= 0);
     QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-o"), QStringLiteral("ExitOnForwardFailure=yes")})
-            >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-L"),
-                             QStringLiteral("127.0.0.1:8080:localhost:80")})
-            >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-R"), QStringLiteral("127.0.0.1:9000:internal:22")})
-            >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-D"), QStringLiteral("127.0.0.1:1080")})
-            >= 0);
+                            {QStringLiteral("-D"), QStringLiteral("127.0.0.1:1080")}) >= 0);
     QCOMPARE(cmd.arguments.last(), QStringLiteral("example.com"));
 }
 
@@ -129,10 +127,19 @@ void TestCommandBuilder::includesExplicitConnectionArguments()
     const SshCommand cmd = buildSshCommand(p);
     QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-p"), QStringLiteral("2222")}) >= 0);
     QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-l"), QStringLiteral("alice")}) >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-i"),
-                             QStringLiteral("/home/alice/.ssh/id_ed25519")})
-            >= 0);
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-i"),
+                                            QStringLiteral("/home/alice/.ssh/id_ed25519")}) >= 0);
+}
+
+void TestCommandBuilder::expandsTildeInIdentityFile()
+{
+    Profile p = baseProfile();
+    p.identityFile = QStringLiteral("~/.ssh/id_ed25519");
+
+    const SshCommand cmd = buildSshCommand(p);
+    const int index = indexOfSequence(cmd.arguments, {QStringLiteral("-i")});
+    QVERIFY(index >= 0);
+    QCOMPARE(cmd.arguments.at(index + 1), QDir::homePath() + QStringLiteral("/.ssh/id_ed25519"));
 }
 
 void TestCommandBuilder::omitsDisabledTunnels()
@@ -161,22 +168,20 @@ void TestCommandBuilder::formatsIpv6AndWildcardAddresses()
     };
 
     const SshCommand cmd = buildSshCommand(p);
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-L"),
+                                            QStringLiteral("[::1]:8080:[2001:db8::1]:80")}) >= 0);
     QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-L"),
-                             QStringLiteral("[::1]:8080:[2001:db8::1]:80")})
-            >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-R"), QStringLiteral("*:9000:localhost:22")})
-            >= 0);
-    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-D"), QStringLiteral("[::1]:1080")})
-            >= 0);
+                            {QStringLiteral("-R"), QStringLiteral("*:9000:localhost:22")}) >= 0);
+    QVERIFY(indexOfSequence(cmd.arguments, {QStringLiteral("-D"), QStringLiteral("[::1]:1080")}) >=
+            0);
 }
 
 void TestCommandBuilder::handlesAskpass()
 {
     Profile p = baseProfile();
     p.askpass = true;
-    p.tunnels = {tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
+    p.tunnels = {
+        tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
 
     const SshCommand cmd = buildSshCommand(p, QStringLiteral("/usr/bin/ksshaskpass"));
     QCOMPARE(cmd.environment.value(QStringLiteral("SSH_ASKPASS")),
@@ -188,37 +193,37 @@ void TestCommandBuilder::handlesAskpass()
     const SshCommand cmdNoAskpass = buildSshCommand(p, QStringLiteral("/usr/bin/ksshaskpass"));
     QVERIFY(cmdNoAskpass.environment.isEmpty());
     QVERIFY(indexOfSequence(cmdNoAskpass.arguments,
-                            {QStringLiteral("-o"), QStringLiteral("BatchMode=yes")})
-            >= 0);
+                            {QStringLiteral("-o"), QStringLiteral("BatchMode=yes")}) >= 0);
 }
 
 void TestCommandBuilder::disablesInteractivePromptsWhenAskpassIsUnavailable()
 {
     Profile p = baseProfile();
     p.askpass = true;
-    p.tunnels = {tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
+    p.tunnels = {
+        tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
 
     const SshCommand cmd = buildSshCommand(p, QString());
     QVERIFY(cmd.environment.isEmpty());
     QVERIFY(indexOfSequence(cmd.arguments,
-                            {QStringLiteral("-o"), QStringLiteral("BatchMode=yes")})
-            >= 0);
+                            {QStringLiteral("-o"), QStringLiteral("BatchMode=yes")}) >= 0);
 }
 
 void TestCommandBuilder::acceptNewHostKeysIsOptIn()
 {
     Profile p = baseProfile();
-    p.tunnels = {tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
+    p.tunnels = {
+        tunnel(QStringLiteral("d"), TunnelType::Dynamic, QStringLiteral("127.0.0.1"), 1080)};
 
     const SshCommand defaultCmd = buildSshCommand(p);
-    QVERIFY(!defaultCmd.arguments.join(QLatin1Char(' ')).contains(QStringLiteral("StrictHostKeyChecking")));
+    QVERIFY(!defaultCmd.arguments.join(QLatin1Char(' '))
+                 .contains(QStringLiteral("StrictHostKeyChecking")));
 
     p.acceptNewHostKeys = true;
     const SshCommand acceptNew = buildSshCommand(p);
-    QVERIFY(indexOfSequence(acceptNew.arguments,
-                            {QStringLiteral("-o"),
-                             QStringLiteral("StrictHostKeyChecking=accept-new")})
-            >= 0);
+    QVERIFY(indexOfSequence(
+                acceptNew.arguments,
+                {QStringLiteral("-o"), QStringLiteral("StrictHostKeyChecking=accept-new")}) >= 0);
 }
 
 void TestCommandBuilder::neverUsesGatewayPortsFlag()
@@ -252,7 +257,8 @@ void TestCommandBuilder::shellQuoteFormatting_data()
 {
     QTest::addColumn<QString>("input");
     QTest::addColumn<QString>("expected");
-    QTest::newRow("simple") << QStringLiteral("abc-123_./:@%+=,") << QStringLiteral("abc-123_./:@%+=,");
+    QTest::newRow("simple") << QStringLiteral("abc-123_./:@%+=,")
+                            << QStringLiteral("abc-123_./:@%+=,");
     QTest::newRow("space") << QStringLiteral("a b") << QStringLiteral("'a b'");
     QTest::newRow("quote") << QStringLiteral("it's") << QStringLiteral("'it'\\''s'");
     QTest::newRow("empty") << QString() << QStringLiteral("''");

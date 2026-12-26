@@ -65,10 +65,11 @@ Profile sampleProfile()
     return p;
 }
 
-bool hasGroupOrOtherPermissions(const QFileDevice::Permissions &permissions)
+bool hasGroupOrOtherPermissions(const QFileDevice::Permissions& permissions)
 {
-    const auto forbidden = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ExeGroup
-        | QFileDevice::ReadOther | QFileDevice::WriteOther | QFileDevice::ExeOther;
+    const auto forbidden = QFileDevice::ReadGroup | QFileDevice::WriteGroup |
+                           QFileDevice::ExeGroup | QFileDevice::ReadOther |
+                           QFileDevice::WriteOther | QFileDevice::ExeOther;
     return (permissions & forbidden) != 0;
 }
 
@@ -78,7 +79,7 @@ class TestProfileStore : public QObject
 {
     Q_OBJECT
 
-private slots:
+  private slots:
     void roundTripsAllFields();
     void savesAtomicallyWithPrivatePermissions();
     void missingFileIsEmptyAndNotAnError();
@@ -104,7 +105,7 @@ void TestProfileStore::roundTripsAllFields()
     const LoadResult result = store.load();
     QVERIFY2(result.isOk(), qPrintable(result.error));
     QCOMPARE(result.profiles.size(), 1);
-    const Profile &p = result.profiles.first();
+    const Profile& p = result.profiles.first();
     QCOMPARE(p.id, QStringLiteral("profile-1"));
     QCOMPARE(p.name, QStringLiteral("Production"));
     QCOMPARE(p.host, QStringLiteral("bastion.example.com"));
@@ -235,7 +236,7 @@ void TestProfileStore::fillsDefaultsForMissingOptionalFields()
     const LoadResult result = ProfileStore(path).load();
     QVERIFY2(result.isOk(), qPrintable(result.error));
     QCOMPARE(result.profiles.size(), 1);
-    const Profile &p = result.profiles.first();
+    const Profile& p = result.profiles.first();
     QVERIFY(!p.id.isEmpty());
     QCOMPARE(p.name, QStringLiteral("Minimal"));
     QCOMPARE(p.host, QStringLiteral("example.com"));
@@ -283,8 +284,7 @@ void TestProfileStore::serializedFormatIsVersionedJson()
     QCOMPARE(doc.object().value(QStringLiteral("version")).toInt(), 1);
     const QJsonArray profiles = doc.object().value(QStringLiteral("profiles")).toArray();
     QCOMPARE(profiles.size(), 1);
-    const QJsonArray tunnels =
-        profiles.at(0).toObject().value(QStringLiteral("tunnels")).toArray();
+    const QJsonArray tunnels = profiles.at(0).toObject().value(QStringLiteral("tunnels")).toArray();
     QCOMPARE(tunnels.at(0).toObject().value(QStringLiteral("type")).toString(),
              QStringLiteral("local"));
     QCOMPARE(tunnels.at(1).toObject().value(QStringLiteral("type")).toString(),
