@@ -1,5 +1,5 @@
-# Brazilian Portuguese translation for KSTM Modern.
-# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# Brazilian Portuguese translation for Modern KSTM.
+# SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 msgid ""
 msgstr ""
@@ -7,7 +7,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/leandroluiz/modern-kstm/issues\n"
 "POT-Creation-Date: 2026-12-26 19:25+0000\n"
 "PO-Revision-Date: 2026-12-26 19:30+0000\n"
-"Last-Translator: KSTM Modern contributors\n"
+"Last-Translator: Modern KSTM contributors\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -29,20 +29,20 @@ msgstr "Iniciar minimizado na bandeja do sistema."
 
 #: src/app/main.cpp:51 src/ui/mainwindow.cpp:70 src/ui/mainwindow.cpp:343
 #: src/ui/mainwindow.cpp:344 src/ui/mainwindow.cpp:528
-msgid "KSTM Modern"
-msgstr "KSTM Modern"
+msgid "Modern KSTM"
+msgstr "Modern KSTM"
 
 #: src/app/main.cpp:52 src/app/main.cpp:65
 msgid "KDE SSH tunnel manager"
 msgstr "Gerenciador de túneis SSH para KDE"
 
 #: src/app/main.cpp:53
-msgid "Copyright 2026 KSTM Modern contributors"
-msgstr "Copyright 2026 KSTM Modern contributors"
+msgid "Copyright 2026 Modern KSTM contributors"
+msgstr "Copyright 2026 Modern KSTM contributors"
 
 #: src/app/main.cpp:57
-msgid "KSTM Modern contributors"
-msgstr "Colaboradores do KSTM Modern"
+msgid "Modern KSTM contributors"
+msgstr "Colaboradores do Modern KSTM"
 
 #: src/app/main.cpp:57
 msgid "Developers"
@@ -213,8 +213,8 @@ msgid "User:"
 msgstr "Usuário:"
 
 #: src/ui/profiledialog.cpp:82
-msgid "Empty user, port and identity fields let OpenSSH use ~/.ssh/config. KSTM Modern does not store passwords or private keys."
-msgstr "Campos de usuário, porta e identidade vazios permitem que o OpenSSH use ~/.ssh/config. O KSTM Modern não armazena senhas nem chaves privadas."
+msgid "Empty user, port and identity fields let OpenSSH use ~/.ssh/config. Modern KSTM does not store passwords or private keys."
+msgstr "Campos de usuário, porta e identidade vazios permitem que o OpenSSH use ~/.ssh/config. O Modern KSTM não armazena senhas nem chaves privadas."
 
 #: src/ui/profiledialog.cpp:88
 msgid "Connection"
@@ -281,8 +281,8 @@ msgid "Use ksshaskpass for password prompts"
 msgstr "Usar ksshaskpass para solicitações de senha"
 
 #: src/ui/profiledialog.cpp:162
-msgid "If ksshaskpass is installed, OpenSSH can show a KDE password dialog. No password is stored by KSTM."
-msgstr "Se o ksshaskpass estiver instalado, o OpenSSH pode exibir um diálogo de senha do KDE. Nenhuma senha é armazenada pelo KSTM."
+msgid "If ksshaskpass is installed, OpenSSH can show a KDE password dialog. No password is stored by Modern KSTM."
+msgstr "Se o ksshaskpass estiver instalado, o OpenSSH pode exibir um diálogo de senha do KDE. Nenhuma senha é armazenada pelo Modern KSTM."
 
 #: src/ui/profiledialog.cpp:167
 msgid "Accept new host keys automatically (accept-new)"
@@ -293,8 +293,8 @@ msgid "Trust a host key on first use. Changed host keys are always rejected."
 msgstr "Confia na chave de host no primeiro uso. Chaves de host alteradas são sempre rejeitadas."
 
 #: src/ui/profiledialog.cpp:173
-msgid "Connect automatically when KSTM starts"
-msgstr "Conectar automaticamente quando o KSTM iniciar"
+msgid "Connect automatically when Modern KSTM starts"
+msgstr "Conectar automaticamente quando o Modern KSTM iniciar"
 
 #: src/ui/profiledialog.cpp:177
 msgid "Reconnect automatically after an unexpected exit"
@@ -374,12 +374,12 @@ msgid "Show notifications on failure"
 msgstr "Exibir notificações em caso de falha"
 
 #: src/ui/mainwindow.cpp:158
-msgid "Start KSTM automatically at login"
-msgstr "Iniciar o KSTM automaticamente ao entrar"
+msgid "Start Modern KSTM automatically at login"
+msgstr "Iniciar o Modern KSTM automaticamente ao entrar"
 
 #: src/ui/mainwindow.cpp:164 src/ui/mainwindow.cpp:824
-msgid "About KSTM Modern"
-msgstr "Sobre o KSTM Modern"
+msgid "About Modern KSTM"
+msgstr "Sobre o Modern KSTM"
 
 #: src/ui/mainwindow.cpp:170
 msgid "&File"
@@ -459,8 +459,8 @@ msgid "Disconnect"
 msgstr "Desconectar"
 
 #: src/ui/mainwindow.cpp:491
-msgid "Show KSTM Modern"
-msgstr "Mostrar KSTM Modern"
+msgid "Show Modern KSTM"
+msgstr "Mostrar Modern KSTM"
 
 #: src/ui/mainwindow.cpp:529
 msgid "%1 of %2 profiles active"
@@ -527,5 +527,5 @@ msgid "Could not update autostart"
 msgstr "Não foi possível atualizar a inicialização automática"
 
 #: src/ui/mainwindow.cpp:825
-msgid "<h3>KSTM Modern %1</h3><p>KDE SSH tunnel manager, a modern rewrite inspired by KSTM and gSTM.</p><p>Licensed under the GNU General Public License v3.0 or later.</p><p>Copyright 2026 KSTM Modern contributors.<br>Original KSTM by Adrià Julià i Juanola.</p>"
+msgid "<h3>Modern KSTM %1</h3><p>KDE SSH tunnel manager, a modern rewrite inspired by KSTM and gSTM.</p><p>Licensed under the GNU General Public License v3.0 or later.</p><p>Copyright 2026 Modern KSTM contributors.<br>Original KSTM by Adrià Julià i Juanola.</p>"
 msgstr ""

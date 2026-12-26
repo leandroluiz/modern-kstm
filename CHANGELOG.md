@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Changelog
@@ -12,7 +12,7 @@ e o projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- Primeira versão estável do KSTM Modern, com suporte declarado a KDE Plasma
+- Primeira versão estável do Modern KSTM, com suporte declarado a KDE Plasma
   6.7.5 ou superior, sem foco em uma distribuição específica.
 - Modelo de perfis e túneis com validação e suporte a `-L`, `-R` e `-D`.
 - Armazenamento JSON versionado (`schema v1`) com escrita atômica e permissão

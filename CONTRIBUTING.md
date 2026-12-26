@@ -1,7 +1,7 @@
-<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# Contribuindo com o KSTM Modern
+# Contribuindo com o Modern KSTM
 
 Obrigado pelo interesse! Contribuições são bem-vindas.
 

@@ -1,7 +1,7 @@
-<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# KSTM Modern
+# Modern KSTM
 
 ![CI](https://github.com/leandroluiz/modern-kstm/actions/workflows/ci.yml/badge.svg)
 
@@ -131,7 +131,7 @@ kstm --disconnect "Servidor"    # desconecta o perfil pelo nome
 kstm --connect "Servidor" --minimized
 ```
 
-Se o KSTM Modern já estiver em execução, uma nova chamada é entregue à
+Se o Modern KSTM já estiver em execução, uma nova chamada é entregue à
 instância existente via D-Bus (`KDBusService::Unique`). O nome do perfil pode
 ser o nome exibido (sem diferenciar maiúsculas/minúsculas) ou o ID do perfil.
 
@@ -239,7 +239,7 @@ docs/         arquitetura e detalhes técnicos
 
 ## Créditos e licença
 
-KSTM Modern é software livre licenciado sob **GPL-3.0-or-later**. Consulte
+Modern KSTM é software livre licenciado sob **GPL-3.0-or-later**. Consulte
 [`LICENSE`](LICENSE).
 
 Inspirado e baseado nas ideias dos projetos originais:

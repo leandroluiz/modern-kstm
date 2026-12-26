@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+// SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "config/profilestore.h"
@@ -48,13 +48,13 @@ int main(int argc, char** argv)
     QApplication app(argc, argv);
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("kstm"));
 
-    KAboutData about(QStringLiteral("kstm"), i18n("KSTM Modern"), QStringLiteral(KSTM_VERSION),
+    KAboutData about(QStringLiteral("kstm"), i18n("Modern KSTM"), QStringLiteral(KSTM_VERSION),
                      i18n("KDE SSH tunnel manager"), KAboutLicense::GPL_V3,
-                     i18n("Copyright 2026 KSTM Modern contributors"), QString(),
+                     i18n("Copyright 2026 Modern KSTM contributors"), QString(),
                      QStringLiteral("https://github.com/leandroluiz/modern-kstm"));
     about.setOrganizationDomain(QByteArrayLiteral("io.github.kstm"));
     about.setDesktopFileName(QStringLiteral(KSTM_APP_ID));
-    about.addAuthor(i18n("KSTM Modern contributors"), i18n("Developers"));
+    about.addAuthor(i18n("Modern KSTM contributors"), i18n("Developers"));
     about.addCredit(i18n("Adrià Julià i Juanola"), i18n("Original KSTM author"));
     about.addCredit(i18n("Mark Smulders"), i18n("Original gSTM author"));
     about.addCredit(i18n("gSTM contributors"), i18n("Feature inspiration"));

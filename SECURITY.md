@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Política de segurança
@@ -11,7 +11,7 @@
 
 ## Modelo de segurança
 
-- O KSTM Modern é um front-end para o cliente OpenSSH do sistema. A segurança
+- O Modern KSTM é um front-end para o cliente OpenSSH do sistema. A segurança
   da autenticação, criptografia, verificação de chave de host e encaminhamento
   de portas é responsabilidade do OpenSSH.
 - O aplicativo **não armazena senhas, passphrases, chaves privadas ou tokens**.
@@ -38,7 +38,7 @@
 Não abra uma issue pública para vulnerabilidades. Envie um relato privado aos
 mantenedores (por exemplo, pelo recurso de *Security Advisories* do GitHub) com:
 
-- versão do KSTM Modern, distribuição e versão do OpenSSH;
+- versão do Modern KSTM, distribuição e versão do OpenSSH;
 - passos para reproduzir;
 - impacto esperado;
 - possível correção, se houver.

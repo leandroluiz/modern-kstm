@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+// SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/autostart.h"
@@ -68,7 +68,7 @@ bool AutostartManager::setEnabled(bool enabled, QString* error) const
     const QString executable = QCoreApplication::applicationFilePath();
     const QString content = QStringLiteral("[Desktop Entry]\n"
                                            "Type=Application\n"
-                                           "Name=KSTM Modern\n"
+                                           "Name=Modern KSTM\n"
                                            "Comment=Manage SSH tunnels\n"
                                            "Exec=%1 --minimized\n"
                                            "Icon=%2\n"

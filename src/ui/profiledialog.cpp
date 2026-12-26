@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+// SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "ui/profiledialog.h"
@@ -79,7 +79,7 @@ ProfileDialog::ProfileDialog(const QStringList& existingNames, QWidget* parent)
     connectionLayout->addLayout(connectionForm);
     auto* connectionHint =
         new QLabel(i18n("Empty user, port and identity fields let OpenSSH use ~/.ssh/config. "
-                        "KSTM Modern does not store passwords or private keys."),
+                        "Modern KSTM does not store passwords or private keys."),
                    connectionTab);
     connectionHint->setWordWrap(true);
     connectionLayout->addWidget(connectionHint);
@@ -158,7 +158,7 @@ ProfileDialog::ProfileDialog(const QStringList& existingNames, QWidget* parent)
     m_askpassCheck->setChecked(true);
     m_askpassCheck->setToolTip(
         i18n("If ksshaskpass is installed, OpenSSH can show a KDE password dialog. "
-             "No password is stored by KSTM."));
+             "No password is stored by Modern KSTM."));
     advancedForm->addRow(QString(), m_askpassCheck);
 
     m_acceptNewHostKeysCheck =
@@ -168,7 +168,8 @@ ProfileDialog::ProfileDialog(const QStringList& existingNames, QWidget* parent)
         i18n("Trust a host key on first use. Changed host keys are always rejected."));
     advancedForm->addRow(QString(), m_acceptNewHostKeysCheck);
 
-    m_autoConnectCheck = new QCheckBox(i18n("Connect automatically when KSTM starts"), advancedTab);
+    m_autoConnectCheck =
+        new QCheckBox(i18n("Connect automatically when Modern KSTM starts"), advancedTab);
     m_autoConnectCheck->setObjectName(QStringLiteral("autoConnectCheck"));
     advancedForm->addRow(QString(), m_autoConnectCheck);
 

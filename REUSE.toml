@@ -1,10 +1,10 @@
-# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 version = 1
 
 SPDX-PackageName = "kstm-modern"
-SPDX-PackageSupplier = "KSTM Modern contributors"
+SPDX-PackageSupplier = "Modern KSTM contributors"
 SPDX-PackageDownloadLocation = "https://github.com/leandroluiz/modern-kstm"
 
 [[annotations]]
@@ -23,5 +23,5 @@ path = [
   ".github/**",
 ]
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 KSTM Modern contributors"
+SPDX-FileCopyrightText = "2026 Modern KSTM contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"

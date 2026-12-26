@@ -1,11 +1,11 @@
-<!-- SPDX-FileCopyrightText: 2026 KSTM Modern contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Modern KSTM contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
 # Arquitetura
 
 ## Visão geral
 
-O KSTM Modern separa o núcleo testável (sem dependência de UI) da camada de
+O Modern KSTM separa o núcleo testável (sem dependência de UI) da camada de
 interface:
 
 ```text

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 name: Release
@@ -151,11 +151,14 @@ jobs:
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Modern KSTM ${VERSION}"
             gh release upload "$GITHUB_REF_NAME" dist/* \
               --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create "$GITHUB_REF_NAME" dist/* \
               --repo "$GITHUB_REPOSITORY" \
-              --title "KSTM Modern ${VERSION}" \
+              --title "Modern KSTM ${VERSION}" \
               --generate-notes
           fi

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 Name:           kstm-modern
@@ -33,7 +33,7 @@ Requires:       hicolor-icon-theme
 Recommends:     ksshaskpass
 
 %description
-KSTM Modern is a KDE application for creating, organizing and supervising SSH
+Modern KSTM is a KDE application for creating, organizing and supervising SSH
 port-forwarding tunnels using the system OpenSSH client. It targets KDE Plasma
 6.7.5 or newer and is not tied to a specific Linux distribution.
 
@@ -70,5 +70,5 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/io.github.kstm.K
 %{_datadir}/locale/*/LC_MESSAGES/kstm.mo
 
 %changelog
-* Sat Dec 26 2026 KSTM Modern contributors <kstm-modern@localhost> - 1.0.0-1
+* Sat Dec 26 2026 Modern KSTM contributors <kstm-modern@localhost> - 1.0.0-1
 - Initial release.

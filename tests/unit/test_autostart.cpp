@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+// SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "app/autostart.h"
@@ -44,6 +44,7 @@ void TestAutostart::enablesAndDisablesAutostartFile()
     QVERIFY(content.contains(QStringLiteral("[Desktop Entry]")));
     QVERIFY(content.contains(QStringLiteral("--minimized")));
     QVERIFY(content.contains(QStringLiteral("Type=Application")));
+    QVERIFY(content.contains(QStringLiteral("Name=Modern KSTM")));
 
     QVERIFY2(manager.setEnabled(false, &error), qPrintable(error));
     QVERIFY(!manager.isEnabled());

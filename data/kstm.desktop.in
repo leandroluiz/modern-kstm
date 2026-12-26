@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=KSTM Modern
-Name[pt_BR]=KSTM Modern
+Name=Modern KSTM
+Name[pt_BR]=Modern KSTM
 Comment=Manage SSH tunnels with OpenSSH
 Comment[pt_BR]=Gerencie túneis SSH com o OpenSSH
 Exec=kstm

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+# SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 

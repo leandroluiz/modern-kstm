@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 KSTM Modern contributors
+// SPDX-FileCopyrightText: 2026 Modern KSTM contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "ui/mainwindow.h"
@@ -65,7 +65,7 @@ QIcon themeIcon(const QString& name, QStyle::StandardPixmap fallback, QWidget* w
 MainWindow::MainWindow(ProfileManager* manager, QWidget* parent)
     : QMainWindow(parent), m_manager(manager), m_autostart(AutostartManager::defaultFilePath())
 {
-    setWindowTitle(i18n("KSTM Modern"));
+    setWindowTitle(i18n("Modern KSTM"));
     setWindowIcon(appIcon());
     resize(1040, 720);
 
@@ -153,13 +153,13 @@ void MainWindow::buildActions()
     m_notificationsAction->setChecked(m_showNotifications);
     connect(m_notificationsAction, &QAction::toggled, this, &MainWindow::setShowNotifications);
 
-    m_autostartAction = new QAction(i18n("Start KSTM automatically at login"), this);
+    m_autostartAction = new QAction(i18n("Start Modern KSTM automatically at login"), this);
     m_autostartAction->setCheckable(true);
     connect(m_autostartAction, &QAction::toggled, this, &MainWindow::setStartAtLogin);
 
     m_aboutAction =
         new QAction(themeIcon(QStringLiteral("help-about"), QStyle::SP_MessageBoxInformation, this),
-                    i18n("About KSTM Modern"), this);
+                    i18n("About Modern KSTM"), this);
     connect(m_aboutAction, &QAction::triggered, this, &MainWindow::about);
 }
 
@@ -338,8 +338,8 @@ void MainWindow::buildTray()
     m_tray->setCategory(KStatusNotifierItem::Communications);
     m_tray->setStatus(KStatusNotifierItem::Active);
     m_tray->setIconByPixmap(appIcon());
-    m_tray->setTitle(i18n("KSTM Modern"));
-    m_tray->setToolTip(appIcon(), i18n("KSTM Modern"), i18n("SSH tunnel manager"));
+    m_tray->setTitle(i18n("Modern KSTM"));
+    m_tray->setToolTip(appIcon(), i18n("Modern KSTM"), i18n("SSH tunnel manager"));
     connect(m_tray, &KStatusNotifierItem::activateRequested, this,
             [this](bool, const QPoint&) { showAndRaise(); });
     connect(m_tray, &KStatusNotifierItem::secondaryActivateRequested, this,
@@ -486,7 +486,7 @@ void MainWindow::rebuildTrayMenu()
     QMenu* menu = m_tray->contextMenu();
     menu->clear();
 
-    QAction* showAction = menu->addAction(appIcon(), i18n("Show KSTM Modern"));
+    QAction* showAction = menu->addAction(appIcon(), i18n("Show Modern KSTM"));
     connect(showAction, &QAction::triggered, this, &MainWindow::showAndRaise);
 
     if (!m_manager->profiles().isEmpty()) {
@@ -522,7 +522,7 @@ void MainWindow::updateTrayIcon()
         }
     }
     const int total = static_cast<int>(m_manager->profiles().size());
-    m_tray->setToolTip(appIcon(), i18n("KSTM Modern"),
+    m_tray->setToolTip(appIcon(), i18n("Modern KSTM"),
                        i18n("%1 of %2 profiles active", active, total));
 }
 
@@ -817,11 +817,11 @@ void MainWindow::setStartAtLogin(bool enabled)
 void MainWindow::about()
 {
     QMessageBox::about(
-        this, i18n("About KSTM Modern"),
-        i18n("<h3>KSTM Modern %1</h3>"
+        this, i18n("About Modern KSTM"),
+        i18n("<h3>Modern KSTM %1</h3>"
              "<p>KDE SSH tunnel manager, a modern rewrite inspired by KSTM and gSTM.</p>"
              "<p>Licensed under the GNU General Public License v3.0 or later.</p>"
-             "<p>Copyright 2026 KSTM Modern contributors.<br>"
+             "<p>Copyright 2026 Modern KSTM contributors.<br>"
              "Original KSTM by Adrià Julià i Juanola.</p>")
             .arg(QCoreApplication::applicationVersion()));
 }
